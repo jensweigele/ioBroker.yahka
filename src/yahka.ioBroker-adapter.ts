@@ -172,7 +172,12 @@ export class TIOBrokerAdapter implements IHomeKitBridgeBindingFactory {
                 return undefined;
             }
 
-            let convFunc = functionFactory.createConversionFunction(this.adapter, characteristicConfig.conversionFunction, characteristicConfig.conversionParameters);
+            let convFunc = functionFactory.createConversionFunction(
+                this.adapter,
+                characteristicConfig.conversionFunction,
+                characteristicConfig.conversionParameters,
+                characteristicConfig.inOutParameters,
+            );
             if (convFunc === undefined) {
                 this.adapter.log.error(`[${characteristicConfig.name}] could not create conversion-function: ${characteristicConfig.conversionFunction} with params: ${JSON.stringify(characteristicConfig.conversionParameters)}`);
                 return undefined;

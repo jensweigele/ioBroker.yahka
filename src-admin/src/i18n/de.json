@@ -143,5 +143,14 @@
     "Firmware": "Firmware",
     "Primary Service": "Primärer Dienst",
     "Hidden Service": "Versteckter Dienst",
-    "Link to": "Verknüpft mit"
+    "Link to": "Verknüpft mit",
+    "Add Device Manually": "Gerät manuell hinzufügen",
+    "Auto-detect from ioBroker": "Aus ioBroker-Gerät erkennen...",
+    "Select ioBroker device or channel": "ioBroker-Gerät oder Kanal auswählen",
+    "Detected types:": "Erkannte Typen:",
+    "No supported HomeKit services were found.": "Es wurden keine unterstützten HomeKit-Dienste gefunden.",
+    "No device types were detected for this object.": "Für dieses Objekt wurden keine Gerätetypen erkannt.",
+    "Device detection failed.": "Die Geräteerkennung ist fehlgeschlagen.",
+    "Device prefilled from ioBroker data.": "Gerät wurde mit erkannten ioBroker-Daten vorbefüllt.",
+    "Detected data may be incomplete or incorrect. Please review all values.": "Die erkannten Daten können unvollständig oder fehlerhaft sein. Bitte prüfen Sie alle Werte."
 }

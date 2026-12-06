@@ -4,7 +4,7 @@ interface IObjectDictionary<T> {
     [name: string]: T;
 }
 
-type FactoryFunction<T> = (adapter: ioBroker.Adapter, parameters: any) => T;
+type FactoryFunction<T> = (adapter: ioBroker.Adapter, parameters: any, inOutParameters?: any) => T;
 
 export const inOutFactory: IObjectDictionary<FactoryFunction<IInOutFunction>> = {};
 export const conversionFactory: IObjectDictionary<FactoryFunction<IConversionFunction>> = {};
@@ -15,9 +15,14 @@ export const functionFactory = {
             return inOutFactory['const'](adapter, inOutParameters);
         return inOutFactory[inOutFunction](adapter, inOutParameters);
     },
-    createConversionFunction: function (adapter: ioBroker.Adapter, conversionFunction: string, conversionParameters?: any): IConversionFunction {
+    createConversionFunction: function (
+        adapter: ioBroker.Adapter,
+        conversionFunction: string,
+        conversionParameters?: any,
+        inOutParameters?: any,
+    ): IConversionFunction {
         if (!(conversionFunction in conversionFactory))
             return conversionFactory['passthrough'](adapter, conversionParameters);
-        return conversionFactory[conversionFunction](adapter, conversionParameters);
+        return conversionFactory[conversionFunction](adapter, conversionParameters, inOutParameters);
     }
 };

@@ -2,25 +2,33 @@ import React, { useMemo, useState } from "react";
 import {
     Box,
     Button,
+    Alert,
+    CircularProgress,
     Divider,
     IconButton,
     List,
     ListItemButton,
     ListItemText,
+    Menu,
+    MenuItem,
+    Snackbar,
     TextField,
     Tooltip,
     Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DeleteIcon from "@mui/icons-material/Delete";
 import DevicesOtherIcon from "@mui/icons-material/DevicesOther";
 import RouterIcon from "@mui/icons-material/Router";
-import { I18n } from "@iobroker/gui-components";
+import { DialogSelectID, I18n } from "@iobroker/gui-components";
+import ChannelDetector from "@iobroker/type-detector";
 import { useSettings, sameRef, type SelectedRef } from "../../context/SettingsContext";
 import { isBridgeConfig, isIPCameraConfig, type ICameraConfig, type IDeviceConfig } from "../../types/config";
 import { FFMPEG_DEFAULT_COMMAND_LINE } from "../../types/config";
+import { buildAutoConfiguration } from "../../../../shared/autoConfigure";
 
 interface DeviceSidebarProps {
     onNavigate?: () => void;
@@ -35,10 +43,45 @@ interface ListEntry {
     duplicateName: boolean;
 }
 
+function localizedValue(value: unknown): string | undefined {
+    if (typeof value === "string") {
+        return value;
+    }
+    if (value && typeof value === "object") {
+        const values = value as Record<string, unknown>;
+        for (const language of ["en", "de"]) {
+            if (typeof values[language] === "string") {
+                return values[language] as string;
+            }
+        }
+        const firstValue = Object.values(values).find(item => typeof item === "string");
+        return typeof firstValue === "string" ? firstValue : undefined;
+    }
+    return undefined;
+}
+
 export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Element {
-    const { bridge, cameras, allDevices, selected, setSelected, mutateBridge, mutateCameras, deviceIsUnique } =
-        useSettings();
+    const {
+        bridge,
+        cameras,
+        allDevices,
+        selected,
+        setSelected,
+        mutateBridge,
+        mutateCameras,
+        deviceIsUnique,
+        socket,
+        theme,
+        themeType,
+        adapterName,
+        imagePrefix,
+    } = useSettings();
     const [search, setSearch] = useState("");
+    const [addDeviceAnchor, setAddDeviceAnchor] = useState<HTMLElement | null>(null);
+    const [selectObjectOpen, setSelectObjectOpen] = useState(false);
+    const [detectError, setDetectError] = useState<string>();
+    const [detectSuccess, setDetectSuccess] = useState(false);
+    const [detecting, setDetecting] = useState(false);
 
     const entries = useMemo<ListEntry[]>(() => {
         const list: ListEntry[] = [];
@@ -137,6 +180,70 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
         const index = (bridge.devices?.length ?? 0);
         setSelected({ kind: "device", index });
         onNavigate?.();
+    };
+
+    const addDetectedDevice = async (value: string | string[]): Promise<void> => {
+        setSelectObjectOpen(false);
+        const objectId = Array.isArray(value) ? value[0] : value;
+        if (!objectId) {
+            return;
+        }
+
+        setDetecting(true);
+        setDetectError(undefined);
+        setDetectSuccess(false);
+        try {
+            const objects = await socket.getObjects(true);
+            const controls = new ChannelDetector().detect({
+                objects,
+                id: objectId,
+                _keysOptional: Object.keys(objects),
+            });
+            const detected = buildAutoConfiguration(controls ?? [], objects);
+            if (detected.services.length === 0) {
+                setDetectError(
+                    detected.detectedTypes.length > 0
+                        ? `${I18n.t("No supported HomeKit services were found.")} ${I18n.t("Detected types:")} ${detected.detectedTypes.join(", ")}`
+                        : I18n.t("No device types were detected for this object."),
+                );
+                return;
+            }
+
+            const common = (objects[objectId] as unknown as { common?: Record<string, unknown> } | undefined)
+                ?.common;
+            const initialName = localizedValue(common?.name) || `<new device ${allDevices.length}>`;
+            const existingNames = new Set(allDevices.map(entry => entry.config.name.trim()));
+            let name = initialName;
+            let suffix = 2;
+            while (existingNames.has(name.trim())) {
+                name = `${initialName} (${suffix++})`;
+            }
+
+            const device: IDeviceConfig = {
+                configType: "customdevice",
+                manufacturer: localizedValue(common?.manufacturer) || "",
+                model: localizedValue(common?.model) || "",
+                name,
+                serial: localizedValue(common?.serialNumber) || "",
+                firmware: localizedValue(common?.firmware) || "",
+                enabled: true,
+                category: detected.category ?? 1,
+                services: detected.services,
+                availableState: "",
+            };
+            const index = bridge.devices?.length ?? 0;
+            mutateBridge(draft => {
+                draft.devices = draft.devices || [];
+                draft.devices.push(device);
+            });
+            setSelected({ kind: "device", index });
+            setDetectSuccess(true);
+            onNavigate?.();
+        } catch {
+            setDetectError(I18n.t("Device detection failed."));
+        } finally {
+            setDetecting(false);
+        }
     };
 
     const addCamera = (): void => {
@@ -272,9 +379,40 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
         <Box sx={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
             <Box sx={{ p: 2, display: "flex", flexDirection: "column", gap: 1 }}>
                 <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-                    <Button variant="contained" size="small" startIcon={<AddIcon />} onClick={addDevice}>
+                    <Button
+                        variant="contained"
+                        size="small"
+                        startIcon={detecting ? <CircularProgress size={16} color="inherit" /> : <AddIcon />}
+                        endIcon={<ExpandMoreIcon />}
+                        onClick={event => setAddDeviceAnchor(event.currentTarget)}
+                        disabled={detecting}
+                        aria-haspopup="menu"
+                        aria-expanded={Boolean(addDeviceAnchor)}
+                    >
                         {I18n.t("Add Device")}
                     </Button>
+                    <Menu
+                        anchorEl={addDeviceAnchor}
+                        open={Boolean(addDeviceAnchor)}
+                        onClose={() => setAddDeviceAnchor(null)}
+                    >
+                        <MenuItem
+                            onClick={() => {
+                                setAddDeviceAnchor(null);
+                                addDevice();
+                            }}
+                        >
+                            {I18n.t("Add Device Manually")}
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                setAddDeviceAnchor(null);
+                                setSelectObjectOpen(true);
+                            }}
+                        >
+                            {I18n.t("Auto-detect from ioBroker")}
+                        </MenuItem>
+                    </Menu>
                     <Button variant="outlined" size="small" startIcon={<AddIcon />} onClick={addCamera}>
                         {I18n.t("Add Camera")}
                     </Button>
@@ -309,6 +447,43 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
                     ) : null}
                 </List>
             </Box>
+            {selectObjectOpen ? (
+                <DialogSelectID
+                    dialogName={adapterName}
+                    title={I18n.t("Select ioBroker device or channel")}
+                    imagePrefix={imagePrefix}
+                    theme={theme}
+                    themeType={themeType}
+                    socket={socket}
+                    types={["device", "channel"]}
+                    selected=""
+                    onClose={() => setSelectObjectOpen(false)}
+                    onOk={value => void addDetectedDevice(value ?? "")}
+                />
+            ) : null}
+            <Snackbar
+                open={Boolean(detectError)}
+                autoHideDuration={7000}
+                onClose={() => setDetectError(undefined)}
+            >
+                <Alert severity="warning" onClose={() => setDetectError(undefined)}>
+                    {detectError}
+                </Alert>
+            </Snackbar>
+            <Snackbar
+                open={detectSuccess}
+                autoHideDuration={10000}
+                onClose={() => setDetectSuccess(false)}
+            >
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+                    <Alert severity="success" onClose={() => setDetectSuccess(false)}>
+                        {I18n.t("Device prefilled from ioBroker data.")}
+                    </Alert>
+                    <Alert severity="warning" onClose={() => setDetectSuccess(false)}>
+                        {I18n.t("Detected data may be incomplete or incorrect. Please review all values.")}
+                    </Alert>
+                </Box>
+            </Snackbar>
         </Box>
     );
 }

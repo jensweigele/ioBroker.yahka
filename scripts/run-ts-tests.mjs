@@ -14,7 +14,7 @@ function collectTests(dir) {
         const entryPath = path.join(dir, entry.name);
         if (entry.isDirectory()) {
             collectTests(entryPath);
-        } else if (entry.isFile() && entry.name.endsWith(".test.ts")) {
+        } else if (entry.isFile() && (entry.name.endsWith(".test.ts") || entry.name.endsWith(".test.cjs"))) {
             testFiles.push(entryPath);
         }
     }

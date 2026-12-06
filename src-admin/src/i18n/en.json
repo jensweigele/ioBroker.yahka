@@ -143,5 +143,14 @@
     "Firmware": "Firmware",
     "Primary Service": "Primary Service",
     "Hidden Service": "Hidden Service",
-    "Link to": "Link to"
+    "Link to": "Link to",
+    "Add Device Manually": "Add Device Manually",
+    "Auto-detect from ioBroker": "Auto-detect from ioBroker...",
+    "Select ioBroker device or channel": "Select ioBroker device or channel",
+    "Detected types:": "Detected types:",
+    "No supported HomeKit services were found.": "No supported HomeKit services were found.",
+    "No device types were detected for this object.": "No device types were detected for this object.",
+    "Device detection failed.": "Device detection failed.",
+    "Device prefilled from ioBroker data.": "Device was prefilled with detected ioBroker data.",
+    "Detected data may be incomplete or incorrect. Please review all values.": "Detected data may be incomplete or incorrect. Please review all values."
 }

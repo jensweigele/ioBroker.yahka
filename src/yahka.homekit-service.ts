@@ -198,11 +198,17 @@ export class YahkaServiceInitializer {
                     return;
                 }
 
-                let ioValue = binding.conversion.toIOBroker(hkValue);
-                binding.inOut.toIOBroker(ioValue, () => {
-                    this.FLogger.debug(`${logName} set was accepted by ioBroker(value: ${JSON.stringify(ioValue)})`);
-                    callback();
-                });
+                let writeValue = (ioValue: any, onWritten: () => void = callback) => {
+                    binding.inOut.toIOBroker(ioValue, () => {
+                        this.FLogger.debug(`${logName} set was accepted by ioBroker(value: ${JSON.stringify(ioValue)})`);
+                        onWritten();
+                    });
+                };
+                if (binding.conversion.toIOBrokerBatched) {
+                    binding.conversion.toIOBrokerBatched(hkValue, writeValue, callback);
+                } else {
+                    writeValue(binding.conversion.toIOBroker(hkValue));
+                }
             }
 
             if (availabilityBinding === null || availabilityBinding === undefined) {

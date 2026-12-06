@@ -9,13 +9,14 @@ export interface ObjectIdFieldProps {
     value?: string;
     onChange: (value: string | undefined) => void;
     helperText?: React.ReactNode;
+    types?: string[];
     disabled?: boolean;
     fullWidth?: boolean;
     size?: "small" | "medium";
 }
 
 export function ObjectIdField(props: ObjectIdFieldProps): React.JSX.Element {
-    const { label, value, onChange, helperText, disabled, fullWidth = true, size = "small" } = props;
+    const { label, value, onChange, helperText, types = ["state"], disabled, fullWidth = true, size = "small" } = props;
     const { socket, theme, themeType, adapterName, imagePrefix } = useSettings();
     const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -49,7 +50,7 @@ export function ObjectIdField(props: ObjectIdFieldProps): React.JSX.Element {
                     theme={theme}
                     themeType={themeType}
                     socket={socket}
-                    types={["state"]}
+                    types={types}
                     selected={value ?? ""}
                     onClose={() => setDialogOpen(false)}
                     onOk={selected => {
