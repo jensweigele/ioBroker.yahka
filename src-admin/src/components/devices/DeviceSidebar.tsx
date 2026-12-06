@@ -346,7 +346,18 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
         >
             <Box sx={{ display: "flex", alignItems: "center", mr: 1, color: "text.secondary" }}>{entry.icon}</Box>
             <ListItemText
-                primary={entry.duplicateNumber ? `${entry.name} (${entry.duplicateNumber})` : entry.name}
+                primary={
+                    entry.duplicateNumber ? (
+                        <>
+                            {entry.name}{" "}
+                            <Typography component="span" variant="body2" color="text.secondary" sx={{ fontWeight: 400 }}>
+                                ({entry.duplicateNumber})
+                            </Typography>
+                        </>
+                    ) : (
+                        entry.name
+                    )
+                }
                 slotProps={{
                     primary: { noWrap: true, sx: { fontWeight: 500 } },
                     secondary: { component: "div" },
