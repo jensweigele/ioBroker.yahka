@@ -247,16 +247,18 @@ export function CustomDeviceEditor({ config, index }: { config: IDeviceConfig; i
                             })
                         }
                     />
-                    <AdvertiserSelect
-                        useLegacyAdvertiser={config.useLegacyAdvertiser}
-                        useCiaoAdvertiser={config.useCiaoAdvertiser}
-                        onChange={(useLegacyAdvertiser, useCiaoAdvertiser) =>
-                            update(device => {
-                                device.useLegacyAdvertiser = useLegacyAdvertiser;
-                                device.useCiaoAdvertiser = useCiaoAdvertiser;
-                            })
-                        }
-                    />
+                    {config.publishAsOwnDevice ? (
+                        <AdvertiserSelect
+                            useLegacyAdvertiser={config.useLegacyAdvertiser}
+                            useCiaoAdvertiser={config.useCiaoAdvertiser}
+                            onChange={(useLegacyAdvertiser, useCiaoAdvertiser) =>
+                                update(device => {
+                                    device.useLegacyAdvertiser = useLegacyAdvertiser;
+                                    device.useCiaoAdvertiser = useCiaoAdvertiser;
+                                })
+                            }
+                        />
+                    ) : null}
                 </Box>
                 <Box sx={{ mt: 2 }}>
                     <ObjectIdField
