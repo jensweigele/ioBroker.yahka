@@ -1,0 +1,3 @@
+{
+    "change this if you have trouble with your bridge. needs to be in form of a mac address, e.g: d8:be:54:e7:06:f8. <b>After changing this field, the bridge needs to be reconfigured in the HomeKit database</b>": "Zmiany te mają problemy z mostem. Potrzeba być w formie adresu maca, np. d8:be:54:e7:06:f8. <b>After zmienia ten teren, most musi być pokonany w HomeKit database</b>>After"
+}

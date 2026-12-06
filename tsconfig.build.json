@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "declaration": false
+    },
+    "include": [
+        "src/main.ts",
+        "src/shared/**/*.ts",
+        "src/yahka.*.ts",
+        "src/yahka.functions/**/*.ts"
+    ],
+    "exclude": [
+        "src/**/*.test.ts"
+    ]
+}

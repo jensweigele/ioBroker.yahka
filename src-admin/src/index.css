@@ -1,0 +1,35 @@
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.m {
+    overflow: initial;
+}
+
+.m.adapter-container,
+.m.adapter-container > div.App {
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.dropdown-content {
+    white-space: nowrap;
+}
+
+.yahka-scroll-area {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+/* Keep MUI textareas and long JSON editors usable on small screens */
+textarea.code-editor {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.85rem;
+    line-height: 1.35;
+}

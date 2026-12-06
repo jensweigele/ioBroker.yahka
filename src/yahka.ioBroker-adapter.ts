@@ -1,4 +1,3 @@
-/// <reference path="./typings/index.d.ts" />
 import { join } from 'node:path';
 import { THomeKitIPCamera } from './yahka.homekit-ipcamera';
 import { Configuration } from './shared/yahka.configuration';

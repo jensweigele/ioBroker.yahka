@@ -1,25 +1,40 @@
 {
     "compilerOptions": {
-        "target": "es6",
-        "downlevelIteration": true,
+        "target": "ES2022",
         "module": "commonjs",
+        "moduleResolution": "node",
+        "lib": ["ES2022"],
+        "downlevelIteration": true,
         "sourceMap": true,
         "allowJs": false,
-        "outDir": "./",
-        "rootDir": "src",
+        "outDir": "./build",
+        "rootDir": "./src",
         "baseUrl": "src",
         "paths": {
             "*": [
                 "../node_modules/*"
             ]
-        }
+        },
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "types": ["@iobroker/types", "node"],
+        "noEmit": true
     },
-    "compileOnSave": true,
+    "compileOnSave": false,
     "include": [
-        "**/*.ts"
+        "src/main.ts",
+        "src/shared/**/*.ts",
+        "src/yahka.*.ts",
+        "src/yahka.functions/**/*.ts"
     ],
     "exclude": [
         "node_modules",
-        "**/*.spec.ts"
+        "build",
+        "admin",
+        "src-admin",
+        "**/*.spec.ts",
+        "**/*.test.ts"
     ]
 }

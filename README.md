@@ -13,6 +13,18 @@ For details on how to install and configure this adapter, please see the [Wiki](
 Before you can install the Adapter, you have to some packages (for Linux):
 `sudo apt-get install libavahi-compat-libdnssd-dev`
 
+## Development
+Node.js `^20.19.0 || >=22.12.0` is required. Install the root dependencies with `npm install`, then use these commands:
+
+- `npm run check` checks the backend and admin UI TypeScript.
+- `npm run build` builds the backend and React admin UI.
+- `npm run build:ts` builds only the backend; `npm run build:react` builds only the admin UI.
+- `npm run watch:ts` and `npm run watch:react` start the respective development watchers. The admin build installs its own dependencies in `src-admin` when needed.
+- Run `npm run setupDev` once to configure the local ioBroker dev-server. Then `npm run startDev` builds and installs the current adapter and starts ioBroker with Yahka in watch mode. To refresh a running profile, stop it with `Ctrl+C` and run `npm run startDev` again. Open the Admin URL configured in the profile (currently `http://localhost:8081`).
+- `npm run build` builds the backend and React Admin assets in the project; `npm run startDev` additionally installs that build into the local dev-server profile.
+
+To regenerate the HomeKit metadata consumed by the admin UI, run `npx ts-node --transpile-only scripts/hap-meta/export.ts`.
+
 ## Install the latest **Release**
 Just hit the "+" button behind "Homekit yahka adapter" in the ioBroker Admin Panel on the "Adapter" page.
 

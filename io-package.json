@@ -209,7 +209,7 @@
     ],
     "globalDependencies": [
       {
-        "admin": ">=6.0.0"
+        "admin": ">=7.0.23"
       }
     ],
     "authors": [
