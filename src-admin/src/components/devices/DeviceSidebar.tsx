@@ -329,11 +329,7 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
             onClick={() => handleSelect(entry.ref)}
             sx={{
                 borderLeft: 4,
-                borderColor: entry.duplicateName
-                    ? "error.main"
-                    : entry.enabled
-                      ? "transparent"
-                      : "warning.main",
+                borderColor: entry.duplicateName ? "error.main" : "transparent",
                 pr: 0.5,
             }}
         >
@@ -342,9 +338,24 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
                 primary={entry.name}
                 slotProps={{
                     primary: { noWrap: true, sx: { fontWeight: 500 } },
-                    secondary: { noWrap: true, color: "error" },
+                    secondary: { component: "div" },
                 }}
-                secondary={entry.duplicateName ? I18n.t("A device with this name already exists. Please change the name!") : undefined}
+                secondary={
+                    !entry.enabled || entry.duplicateName ? (
+                        <Box component="span" sx={{ display: "flex", flexDirection: "column" }}>
+                            {!entry.enabled ? (
+                                <Typography component="span" variant="caption" sx={{ color: "warning.main" }}>
+                                    {I18n.t("Disabled")}
+                                </Typography>
+                            ) : null}
+                            {entry.duplicateName ? (
+                                <Typography component="span" variant="caption" color="error" noWrap>
+                                    {I18n.t("A device with this name already exists. Please change the name!")}
+                                </Typography>
+                            ) : null}
+                        </Box>
+                    ) : undefined
+                }
             />
             {entry.ref.kind !== "bridge" ? (
                 <Box sx={{ display: "flex", flexShrink: 0 }}>
