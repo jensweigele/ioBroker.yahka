@@ -168,74 +168,6 @@ export function CustomDeviceEditor({ config, index }: { config: IDeviceConfig; i
                             ))}
                         </Select>
                     </FormControl>
-                    <TextInput
-                        label={I18n.t('Username')}
-                        value={toInputString(config.username)}
-                        onChange={value =>
-                            update(device => {
-                                device.username = value;
-                            })
-                        }
-                        hint={
-                            <span
-                                dangerouslySetInnerHTML={{
-                                    __html: I18n.t(
-                                        'needs to be in form of a mac address, e.g: d8:be:54:e7:06:f8. <b>After changing this field, the device needs to be reconfigured in the HomeKit database</b>',
-                                    ),
-                                }}
-                            />
-                        }
-                    />
-                    <TextInput
-                        label={I18n.t('Pincode')}
-                        value={toInputString(config.pincode)}
-                        onChange={value =>
-                            update(device => {
-                                device.pincode = value;
-                            })
-                        }
-                        hint={I18n.t('needs to be in the form of 123-45-678')}
-                    />
-                    <FormControl
-                        fullWidth
-                        size="small"
-                    >
-                        <InputLabel id="device-interface-label">{I18n.t('Interface')}</InputLabel>
-                        <Select
-                            labelId="device-interface-label"
-                            label={I18n.t('Interface')}
-                            value={config.interface ?? ''}
-                            onChange={event =>
-                                update(device => {
-                                    device.interface = event.target.value || undefined;
-                                })
-                            }
-                        >
-                            <MenuItem value="">
-                                <em>—</em>
-                            </MenuItem>
-                            {interfaceOptions.map(option => (
-                                <MenuItem
-                                    key={option.value}
-                                    value={option.value}
-                                >
-                                    {option.label}
-                                </MenuItem>
-                            ))}
-                        </Select>
-                    </FormControl>
-                    <TextInput
-                        label={I18n.t('Port')}
-                        value={toInputString(config.port)}
-                        onChange={value =>
-                            update(device => {
-                                device.port = parseInputValue(value) as number | undefined;
-                            })
-                        }
-                        type="number"
-                        inputProps={{ min: 0, max: 65535 }}
-                        hint={I18n.t('0 = random free port assigned by the operation system (default)')}
-                    />
                 </FieldGrid>
                 <Box sx={{ mt: 2 }}>
                     <LabeledCheckbox
@@ -248,16 +180,90 @@ export function CustomDeviceEditor({ config, index }: { config: IDeviceConfig; i
                         }
                     />
                     {config.publishAsOwnDevice ? (
-                        <AdvertiserSelect
-                            useLegacyAdvertiser={config.useLegacyAdvertiser}
-                            useCiaoAdvertiser={config.useCiaoAdvertiser}
-                            onChange={(useLegacyAdvertiser, useCiaoAdvertiser) =>
-                                update(device => {
-                                    device.useLegacyAdvertiser = useLegacyAdvertiser;
-                                    device.useCiaoAdvertiser = useCiaoAdvertiser;
-                                })
-                            }
-                        />
+                        <Box sx={{ mt: 2 }}>
+                            <FieldGrid>
+                                <TextInput
+                                    label={I18n.t('Username')}
+                                    value={toInputString(config.username)}
+                                    onChange={value =>
+                                        update(device => {
+                                            device.username = value;
+                                        })
+                                    }
+                                    hint={
+                                        <span
+                                            dangerouslySetInnerHTML={{
+                                                __html: I18n.t(
+                                                    'needs to be in form of a mac address, e.g: d8:be:54:e7:06:f8. <b>After changing this field, the device needs to be reconfigured in the HomeKit database</b>',
+                                                ),
+                                            }}
+                                        />
+                                    }
+                                />
+                                <TextInput
+                                    label={I18n.t('Pincode')}
+                                    value={toInputString(config.pincode)}
+                                    onChange={value =>
+                                        update(device => {
+                                            device.pincode = value;
+                                        })
+                                    }
+                                    hint={I18n.t('needs to be in the form of 123-45-678')}
+                                />
+                                <FormControl
+                                    fullWidth
+                                    size="small"
+                                >
+                                    <InputLabel id="device-interface-label">{I18n.t('Interface')}</InputLabel>
+                                    <Select
+                                        labelId="device-interface-label"
+                                        label={I18n.t('Interface')}
+                                        value={config.interface ?? ''}
+                                        onChange={event =>
+                                            update(device => {
+                                                device.interface = event.target.value || undefined;
+                                            })
+                                        }
+                                    >
+                                        <MenuItem value="">
+                                            <em>—</em>
+                                        </MenuItem>
+                                        {interfaceOptions.map(option => (
+                                            <MenuItem
+                                                key={option.value}
+                                                value={option.value}
+                                            >
+                                                {option.label}
+                                            </MenuItem>
+                                        ))}
+                                    </Select>
+                                </FormControl>
+                                <TextInput
+                                    label={I18n.t('Port')}
+                                    value={toInputString(config.port)}
+                                    onChange={value =>
+                                        update(device => {
+                                            device.port = parseInputValue(value) as number | undefined;
+                                        })
+                                    }
+                                    type="number"
+                                    inputProps={{ min: 0, max: 65535 }}
+                                    hint={I18n.t('0 = random free port assigned by the operation system (default)')}
+                                />
+                            </FieldGrid>
+                            <Box sx={{ mt: 2 }}>
+                                <AdvertiserSelect
+                                    useLegacyAdvertiser={config.useLegacyAdvertiser}
+                                    useCiaoAdvertiser={config.useCiaoAdvertiser}
+                                    onChange={(useLegacyAdvertiser, useCiaoAdvertiser) =>
+                                        update(device => {
+                                            device.useLegacyAdvertiser = useLegacyAdvertiser;
+                                            device.useCiaoAdvertiser = useCiaoAdvertiser;
+                                        })
+                                    }
+                                />
+                            </Box>
+                        </Box>
                     ) : null}
                 </Box>
                 <Box sx={{ mt: 2 }}>
