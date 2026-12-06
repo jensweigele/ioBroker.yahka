@@ -46,7 +46,6 @@ export interface SettingsContextValue {
     mutateCameras: (mutator: (draft: ICameraConfig[]) => void) => void;
     allDevices: DeviceEntry[];
     getConfig: (ref: SelectedRef | null) => DeviceEntry["config"] | undefined;
-    deviceIsUnique: (ref: SelectedRef) => boolean;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -129,18 +128,6 @@ export function SettingsProvider(props: SettingsProviderProps): React.JSX.Elemen
         [bridge, cameras],
     );
 
-    const deviceIsUnique = useCallback(
-        (ref: SelectedRef): boolean => {
-            const config = getConfig(ref);
-            if (!config) {
-                return true;
-            }
-            const normalized = (config.name || "").trim();
-            return allDevices.filter(entry => (entry.config.name || "").trim() === normalized).length <= 1;
-        },
-        [allDevices, getConfig],
-    );
-
     const value: SettingsContextValue = {
         bridge,
         cameras,
@@ -158,7 +145,6 @@ export function SettingsProvider(props: SettingsProviderProps): React.JSX.Elemen
         mutateCameras,
         allDevices,
         getConfig,
-        deviceIsUnique,
     };
 
     return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;

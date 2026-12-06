@@ -106,8 +106,8 @@ export class THomeKitBridge {
             deviceID = uuid.generate(`${this.config.ident}:${devName}`);
         }
 
-        this.FLogger.info(`adding ${devName} with UUID: ${deviceID}`);
-        let hapDevice = new Accessory(devName, deviceID);
+        this.FLogger.info(`adding ${device.name} with UUID: ${deviceID}`);
+        let hapDevice = new Accessory(device.name, deviceID);
 
         let infoService = hapDevice.getService(Service.AccessoryInformation);
         infoService.setCharacteristic(Characteristic.Manufacturer, device.manufacturer || 'not configured');

@@ -37,10 +37,10 @@ interface DeviceSidebarProps {
 interface ListEntry {
     ref: SelectedRef;
     name: string;
+    duplicateNumber?: number;
     group: string;
     icon: React.ReactNode;
     enabled: boolean;
-    duplicateName: boolean;
 }
 
 function localizedValue(value: unknown): string | undefined {
@@ -69,7 +69,6 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
         setSelected,
         mutateBridge,
         mutateCameras,
-        deviceIsUnique,
         socket,
         theme,
         themeType,
@@ -88,7 +87,6 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
         for (const entry of allDevices) {
             const { ref, config } = entry;
             const enabled = isBridgeConfig(config) ? true : config.enabled !== false;
-            const duplicateName = !deviceIsUnique(ref);
             if (ref.kind === "bridge") {
                 list.push({
                     ref,
@@ -96,7 +94,6 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
                     group: "",
                     icon: <RouterIcon fontSize="small" />,
                     enabled,
-                    duplicateName,
                 });
             } else if (ref.kind === "camera") {
                 list.push({
@@ -105,7 +102,6 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
                     group: config.groupString || "",
                     icon: <PhotoCameraIcon fontSize="small" />,
                     enabled,
-                    duplicateName,
                 });
             } else {
                 list.push({
@@ -114,8 +110,29 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
                     group: config.groupString || "",
                     icon: <DevicesOtherIcon fontSize="small" />,
                     enabled,
-                    duplicateName,
                 });
+            }
+        }
+        const nameCounts = new Map<string, number>();
+        for (const entry of list) {
+            if (entry.ref.kind === "bridge") {
+                continue;
+            }
+            const name = entry.name.trim();
+            if (name) {
+                nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
+            }
+        }
+        const duplicateCounts = new Map<string, number>();
+        for (const entry of list) {
+            if (entry.ref.kind === "bridge") {
+                continue;
+            }
+            const name = entry.name.trim();
+            if ((nameCounts.get(name) ?? 0) > 1) {
+                const duplicateNumber = (duplicateCounts.get(name) ?? 0) + 1;
+                duplicateCounts.set(name, duplicateNumber);
+                entry.duplicateNumber = duplicateNumber;
             }
         }
         const normalizedSearch = search.trim().toLowerCase();
@@ -129,7 +146,7 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
             }
             return a.name.localeCompare(b.name);
         });
-    }, [allDevices, deviceIsUnique, search]);
+    }, [allDevices, search]);
 
     const groups = useMemo(() => {
         const map = new Map<string, ListEntry[]>();
@@ -211,13 +228,7 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
 
             const common = (objects[objectId] as unknown as { common?: Record<string, unknown> } | undefined)
                 ?.common;
-            const initialName = localizedValue(common?.name) || `<new device ${allDevices.length}>`;
-            const existingNames = new Set(allDevices.map(entry => entry.config.name.trim()));
-            let name = initialName;
-            let suffix = 2;
-            while (existingNames.has(name.trim())) {
-                name = `${initialName} (${suffix++})`;
-            }
+            const name = localizedValue(common?.name) || `<new device ${allDevices.length}>`;
 
             const device: IDeviceConfig = {
                 configType: "customdevice",
@@ -329,31 +340,22 @@ export function DeviceSidebar({ onNavigate }: DeviceSidebarProps): React.JSX.Ele
             onClick={() => handleSelect(entry.ref)}
             sx={{
                 borderLeft: 4,
-                borderColor: entry.duplicateName ? "error.main" : "transparent",
+                borderColor: "transparent",
                 pr: 0.5,
             }}
         >
             <Box sx={{ display: "flex", alignItems: "center", mr: 1, color: "text.secondary" }}>{entry.icon}</Box>
             <ListItemText
-                primary={entry.name}
+                primary={entry.duplicateNumber ? `${entry.name} (${entry.duplicateNumber})` : entry.name}
                 slotProps={{
                     primary: { noWrap: true, sx: { fontWeight: 500 } },
                     secondary: { component: "div" },
                 }}
                 secondary={
-                    !entry.enabled || entry.duplicateName ? (
-                        <Box component="span" sx={{ display: "flex", flexDirection: "column" }}>
-                            {!entry.enabled ? (
-                                <Typography component="span" variant="caption" sx={{ color: "warning.main" }}>
-                                    {I18n.t("Disabled")}
-                                </Typography>
-                            ) : null}
-                            {entry.duplicateName ? (
-                                <Typography component="span" variant="caption" color="error" noWrap>
-                                    {I18n.t("A device with this name already exists. Please change the name!")}
-                                </Typography>
-                            ) : null}
-                        </Box>
+                    !entry.enabled ? (
+                        <Typography component="span" variant="caption" sx={{ color: "warning.main" }}>
+                            {I18n.t("Disabled")}
+                        </Typography>
                     ) : undefined
                 }
             />

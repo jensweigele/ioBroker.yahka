@@ -2,7 +2,6 @@
     "0 = random free port assigned by the operation system (default)": "0 = zufälliger freier Port, der vom Betriebssystem zugewiesen wird (Standard)",
     "1: InOutFunction / 2: ConversionFunction": "1: InOutFunktion / 2: Umwandlungsfunktion",
     "1: InOutParams / 2: ConversionParams": "1: InOutParams / 2: Umwandlungsparameter",
-    "A device with this name already exists. Please change the name!": "Ein Gerät mit diesem Namen existiert bereits. Bitte den Namen des Geräts ändern!",
     "Acknowledged": "Bestätigt",
     "Add Camera": "Kamera hinzufügen",
     "Add Device": "Gerät hinzufügen",

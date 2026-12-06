@@ -19,12 +19,6 @@ systemDictionary = {
         "ru"   : "1: InOut Параметры / 2: Параметры преобразования",
         "zh-cn": "1: InOutParams / 2: ConversionParams"
     },
-    "A device with this name already exists. Please change the name!"                                                                                                                                              : {
-        "en"   : "A device with this name already exists. Please change the name!",
-        "de"   : "Ein Gerät mit diesem Namen existiert bereits. Bitte den Namen des Geräts ändern!",
-        "ru"   : "A device with this name already exists. Please change the name!",
-        "zh-cn": "已存在具有此名称的设备。请更改名称！"
-    },
     "Acknowledged"                                                                                                                                                                                                 : {
         "en"   : "Acknowledged",
         "de"   : "Bestätigt",

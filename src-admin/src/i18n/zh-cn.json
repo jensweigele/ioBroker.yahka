@@ -2,7 +2,6 @@
     "0 = random free port assigned by the operation system (default)": "0 = 操作系统随机分配空闲端口（默认）",
     "1: InOutFunction / 2: ConversionFunction": "1: InOutFunction / 2: ConversionFunction",
     "1: InOutParams / 2: ConversionParams": "1: InOutParams / 2: ConversionParams",
-    "A device with this name already exists. Please change the name!": "已存在具有此名称的设备。请更改名称！",
     "Acknowledged": "已确认",
     "Add Camera": "添加相机",
     "Add Device": "添加设备",

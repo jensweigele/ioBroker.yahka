@@ -83,9 +83,7 @@ function FfmpegEditor(props: FfmpegEditorProps): React.JSX.Element {
 }
 
 export function CameraEditor({ config, index }: { config: ICameraConfig; index: number }): React.JSX.Element {
-    const { mutateCameras, ipAddresses, deviceIsUnique } = useSettings();
-
-    const nameIsDuplicate = !deviceIsUnique({ kind: 'camera', index });
+    const { mutateCameras, ipAddresses } = useSettings();
 
     const interfaceOptions = ipAddresses
         .filter(address => address.family === 'ipv4')
@@ -132,12 +130,6 @@ export function CameraEditor({ config, index }: { config: ICameraConfig; index: 
                         mutateCameras(draft => {
                             draft[index].name = event.target.value;
                         })
-                    }
-                    error={nameIsDuplicate}
-                    helperText={
-                        nameIsDuplicate
-                            ? I18n.t('A device with this name already exists. Please change the name!')
-                            : undefined
                     }
                     fullWidth
                     size="small"

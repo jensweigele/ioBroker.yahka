@@ -2,7 +2,6 @@
     "0 = random free port assigned by the operation system (default)": "0 = произвольный свободный порт, назначенный операционной системой (по умолчанию)",
     "1: InOutFunction / 2: ConversionFunction": "1: InOut Функция / 2: Функция преобразования",
     "1: InOutParams / 2: ConversionParams": "1: InOut Параметры / 2: Параметры преобразования",
-    "A device with this name already exists. Please change the name!": "A device with this name already exists. Please change the name!",
     "Acknowledged": "Подтверждён",
     "Add Camera": "Добавить камеру",
     "Add Device": "Добавить устройство",

@@ -15,23 +15,19 @@ interface TextInputProps {
     value: string;
     onChange: (value: string) => void;
     hint?: React.ReactNode;
-    error?: boolean;
-    helperText?: React.ReactNode;
     type?: React.InputHTMLAttributes<unknown>['type'];
     inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
     placeholder?: string;
 }
 
 function TextInput(props: TextInputProps): React.JSX.Element {
-    const { label, value, onChange, hint, error, helperText, type, inputProps, placeholder } = props;
+    const { label, value, onChange, hint, type, inputProps, placeholder } = props;
     return (
         <Box>
             <TextField
                 label={label}
                 value={value}
                 onChange={event => onChange(event.target.value)}
-                error={error}
-                helperText={helperText}
                 type={type}
                 placeholder={placeholder}
                 slotProps={{ htmlInput: inputProps }}
@@ -44,15 +40,13 @@ function TextInput(props: TextInputProps): React.JSX.Element {
 }
 
 export function CustomDeviceEditor({ config, index }: { config: IDeviceConfig; index: number }): React.JSX.Element {
-    const { mutateBridge, ipAddresses, deviceIsUnique, accessoryCategories } = useSettings();
+    const { mutateBridge, ipAddresses, accessoryCategories } = useSettings();
 
     const update = (mutator: (device: IDeviceConfig) => void): void => {
         mutateBridge(draft => {
             mutator(draft.devices[index]);
         });
     };
-
-    const duplicateName = !deviceIsUnique({ kind: 'device', index });
 
     const interfaceOptions = ipAddresses
         .filter(entry => entry.family === 'ipv4')
@@ -89,12 +83,6 @@ export function CustomDeviceEditor({ config, index }: { config: IDeviceConfig; i
                             update(device => {
                                 device.name = value;
                             })
-                        }
-                        error={duplicateName}
-                        helperText={
-                            duplicateName
-                                ? I18n.t('A device with this name already exists. Please change the name!')
-                                : undefined
                         }
                     />
                     <TextInput
