@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "yahka",
-    "version": "1.1.6",
+    "version": "1.2.0",
     "news": {
       "1.1.6": {
         "en": "Standard test environment has been added.\nRe-Added ability to have 2-column layout in yahka admin.\nDropped support for Node v18.x\nUpgraded hap-nodejs to version 2.0.2",

@@ -1,6 +1,6 @@
 {
   "name": "iobroker.yahka",
-  "version": "1.1.6",
+  "version": "1.2.0",
   "description": "ioBroker HomeKit Adapter",
   "author": {
     "name": "Jens Weigele",
@@ -70,7 +70,7 @@
   ],
   "scripts": {
     "build": "npm run build:ts && npm run build:react",
-    "_prepublishOnly": "npm run build",
+    "prepare": "npm run build",
     "build:ts": "build-adapter ts",
     "build:react": "node tasks.mjs",
     "watch": "npm run watch:react",

@@ -199,6 +199,13 @@ This repo includes one submodule, so before building you need to also close/init
 -->
 ## Changelog
 
+### **WORK IN PROGRESS**
+* (tarikweiss) Replaced the legacy admin interface with a responsive React-based configuration UI.
+* (tarikweiss) Added automatic device configuration from ioBroker devices and channels, including state detection and HomeKit service mapping.
+* (tarikweiss) Added RGB-hex color conversion for HomeKit Hue, Saturation, and Brightness.
+* (tarikweiss) Improved configuration of services, characteristics, devices, cameras, and mDNS advertisers.
+* (tarikweiss) Migrated the admin build to Vite and updated the adapter build pipeline.
+
 ### 1.1.6 (2025-11-11)
 * (mcm1957) Standard test environment has been added.
 * (tarikweiss) Re-Added ability to have 2-column layout in yahka admin.
