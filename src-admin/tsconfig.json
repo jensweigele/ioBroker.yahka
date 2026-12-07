@@ -10,6 +10,7 @@
         "strict": true,
         "module": "ESNext",
         "moduleResolution": "bundler",
+        "types": ["vite/client"],
         "resolveJsonModule": true,
         "isolatedModules": true,
         "noEmit": true,

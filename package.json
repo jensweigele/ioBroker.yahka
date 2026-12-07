@@ -1,6 +1,6 @@
 {
   "name": "iobroker.yahka",
-  "version": "1.2.0",
+  "version": "1.1.6",
   "description": "ioBroker HomeKit Adapter",
   "author": {
     "name": "Jens Weigele",
@@ -31,29 +31,29 @@
     "url": "https://github.com/jensweigele/ioBroker.yahka"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": "^22.19.0 || ^24.0.0 || ^26.0.0"
   },
   "dependencies": {
     "@homebridge/hap-nodejs": "^2.0.2",
-    "@iobroker/adapter-core": "^3.3.2",
+    "@iobroker/adapter-core": "^3.4.3",
     "debug": "^4.4.3",
     "dev-null": "^0.1.1",
     "ip": "^2.0.1",
-    "macaddress": "0.5.3"
+    "macaddress": "0.5.4"
   },
   "devDependencies": {
-    "@alcalzone/release-script": "^5.0.0",
+    "@alcalzone/release-script": "^5.2.1",
     "@alcalzone/release-script-plugin-iobroker": "^4.0.0",
     "@alcalzone/release-script-plugin-license": "^4.0.0",
     "@iobroker/adapter-dev": "^1.5.0",
     "@iobroker/build-tools": "^3.0.3",
     "@iobroker/eslint-config": "^2.2.0",
-    "@iobroker/testing": "^5.2.2",
-    "@iobroker/types": "^7.0.7",
+    "@iobroker/testing": "^6.3.4",
+    "@iobroker/types": "^7.2.5",
     "@types/debug": "^4.1.13",
-    "@types/node": "^24.10.0",
+    "@types/node": "^24.19.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "xml2js": "^0.6.2"
   },
   "bugs": {

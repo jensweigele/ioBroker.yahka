@@ -14,7 +14,7 @@ Before you can install the Adapter, you have to some packages (for Linux):
 `sudo apt-get install libavahi-compat-libdnssd-dev`
 
 ## Development
-Node.js `^20.19.0 || >=22.12.0` is required. Install the root dependencies with `npm install`, then use these commands:
+Node.js `^22.19.0 || ^24.0.0 || ^26.0.0` is required. Install the root dependencies with `npm install`, then use these commands:
 
 - `npm run check` checks the backend and admin UI TypeScript.
 - `npm run build` builds the backend and React admin UI.

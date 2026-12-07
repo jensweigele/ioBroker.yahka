@@ -1,12 +1,12 @@
 {
     "name": "iobroker.yahka-admin",
-    "version": "1.2.0",
+    "version": "1.1.6",
     "private": true,
     "type": "module",
     "dependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@iobroker/gui-components": "^10.4.10",
+        "@iobroker/gui-components": "^10.4.11",
         "@iobroker/type-detector": "^6.2.0",
         "@mui/icons-material": "^9.0.1",
         "@mui/material": "^9.0.1",
@@ -17,7 +17,7 @@
         "@types/react": "^19.2.0",
         "@types/react-dom": "^19.2.0",
         "@vitejs/plugin-react": "^6.0.4",
-        "typescript": "~5.9.3",
+        "typescript": "~6.0.3",
         "vite": "^8.1.5"
     },
     "scripts": {
