@@ -205,6 +205,7 @@ This repo includes one submodule, so before building you need to also close/init
 * (tarikweiss) Added RGB-hex color conversion for HomeKit Hue, Saturation, and Brightness.
 * (tarikweiss) Improved configuration of services, characteristics, devices, cameras, and mDNS advertisers.
 * (tarikweiss) Migrated the admin build to Vite and updated the adapter build pipeline.
+* (tarikweiss) Upgraded several dependencies.
 
 ### 1.1.6 (2025-11-11)
 * (mcm1957) Standard test environment has been added.
