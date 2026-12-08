@@ -74,18 +74,13 @@ use-ipv6=yes
 enable-dbus=yes
 ```
 
-### Missing pam-devel Package (linux)
-If you are having the following error in the log:
+### Missing PAM development headers (Linux)
+If the installation log contains a compilation error for `authenticate-pam`, such as
+`fatal error: security/pam_appl.h: No such file or directory`, the PAM development headers are missing.
+Install the package for your distribution, then retry installing or building the package that depends on `authenticate-pam`:
 
-```
-../authenticate_pam.cc:30:31: fatal error: security/pam_appl.h: Datei oder Verzeichnis nicht gefunden
-#include <security/pam_appl.h>
-```
-
-You have to install the pam-devel package:
-
-* install avahi daemon:
-`sudo apt-get install pam-devel -y`
+- Debian, Ubuntu and derivatives (including Raspberry Pi OS): `sudo apt-get install libpam0g-dev`
+- Fedora, RHEL and derivatives: `sudo dnf install pam-devel`
 
 ### Missing bonjour (windows) 
 - Download: `https://www.samuelattard.com/files/bonjourcore2.msi`
