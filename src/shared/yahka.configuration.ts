@@ -2,7 +2,7 @@ export interface IDictionary<T> {
     [key: string]: T;
 }
 
-export module Configuration {
+export namespace Configuration {
     export type TConfigNodeType = 'bridge' | 'customdevice' | 'ipcamera' | undefined;
     export interface ICharacteristicProperties {
         [key: string]: any;

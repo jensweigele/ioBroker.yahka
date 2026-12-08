@@ -1,4 +1,3 @@
-/// <reference path="./typings/index.d.ts" />
 import { spawn, ChildProcess } from 'node:child_process';
 import {
     uuid,

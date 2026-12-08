@@ -1,4 +1,3 @@
-/// <reference path="./typings/index.d.ts" />
 import debug = require('debug');
 import util = require('node:util');
 import { Configuration } from './shared/yahka.configuration';
@@ -10,7 +9,7 @@ import {
 import { YahkaServiceInitializer } from './yahka.homekit-service';
 import { IHomeKitBridgeBindingFactory, ILogger } from './yahka.interfaces';
 import { readFileSync } from 'node:fs';
-const pjson = JSON.parse(readFileSync(`${__dirname}/package.json`).toString());
+const pjson = JSON.parse(readFileSync(`${__dirname}/../package.json`).toString());
 
 importHAPCommunityTypesAndFixes();
 
@@ -107,8 +106,8 @@ export class THomeKitBridge {
             deviceID = uuid.generate(`${this.config.ident}:${devName}`);
         }
 
-        this.FLogger.info(`adding ${devName} with UUID: ${deviceID}`);
-        let hapDevice = new Accessory(devName, deviceID);
+        this.FLogger.info(`adding ${device.name} with UUID: ${deviceID}`);
+        let hapDevice = new Accessory(device.name, deviceID);
 
         let infoService = hapDevice.getService(Service.AccessoryInformation);
         infoService.setCharacteristic(Characteristic.Manufacturer, device.manufacturer || 'not configured');

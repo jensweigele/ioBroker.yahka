@@ -9,9 +9,24 @@
 ## Installation and Usage
 For details on how to install and configure this adapter, please see the [Wiki](https://github.com/jensweigele/ioBroker.yahka/wiki)
 
+> [!Important]
+> The adapter CANNOT be installed via GitHub: The adapter must be installed via the ioBroker repository (stable or latest).
+
 ## Prerequisites
 Before you can install the Adapter, you have to some packages (for Linux):
 `sudo apt-get install libavahi-compat-libdnssd-dev`
+
+## Development
+Node.js `^22.19.0 || ^24.0.0 || ^26.0.0` is required. Install the root dependencies with `npm install`, then use these commands:
+
+- `npm run check` checks the backend and admin UI TypeScript.
+- `npm run build` builds the backend and React admin UI.
+- `npm run build:ts` builds only the backend; `npm run build:react` builds only the admin UI.
+- `npm run watch:ts` and `npm run watch:react` start the respective development watchers. The admin build installs its own dependencies in `src-admin` when needed.
+- Run `npm run setupDev` once to configure the local ioBroker dev-server. Then `npm run startDev` builds and installs the current adapter and starts ioBroker with Yahka in watch mode. To refresh a running profile, stop it with `Ctrl+C` and run `npm run startDev` again. Open the Admin URL configured in the profile (currently `http://localhost:8081`).
+- `npm run build` builds the backend and React Admin assets in the project; `npm run startDev` additionally installs that build into the local dev-server profile.
+
+To regenerate the HomeKit metadata consumed by the admin UI, run `npx ts-node --transpile-only scripts/hap-meta/export.ts`.
 
 ## Install the latest **Release**
 Just hit the "+" button behind "Homekit yahka adapter" in the ioBroker Admin Panel on the "Adapter" page.
@@ -62,18 +77,13 @@ use-ipv6=yes
 enable-dbus=yes
 ```
 
-### Missing pam-devel Package (linux)
-If you are having the following error in the log:
+### Missing PAM development headers (Linux)
+If the installation log contains a compilation error for `authenticate-pam`, such as
+`fatal error: security/pam_appl.h: No such file or directory`, the PAM development headers are missing.
+Install the package for your distribution, then retry installing or building the package that depends on `authenticate-pam`:
 
-```
-../authenticate_pam.cc:30:31: fatal error: security/pam_appl.h: Datei oder Verzeichnis nicht gefunden
-#include <security/pam_appl.h>
-```
-
-You have to install the pam-devel package:
-
-* install avahi daemon:
-`sudo apt-get install pam-devel -y`
+- Debian, Ubuntu and derivatives (including Raspberry Pi OS): `sudo apt-get install libpam0g-dev`
+- Fedora, RHEL and derivatives: `sudo dnf install pam-devel`
 
 ### Missing bonjour (windows) 
 - Download: `https://www.samuelattard.com/files/bonjourcore2.msi`
@@ -186,6 +196,14 @@ This repo includes one submodule, so before building you need to also close/init
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+
+### **WORK IN PROGRESS**
+* (tarikweiss) Replaced the legacy admin interface with a responsive React-based configuration UI.
+* (tarikweiss) Added automatic device configuration from ioBroker devices and channels, including state detection and HomeKit service mapping.
+* (tarikweiss) Added RGB-hex color conversion for HomeKit Hue, Saturation, and Brightness.
+* (tarikweiss) Improved configuration of services, characteristics, devices, cameras, and mDNS advertisers.
+* (tarikweiss) Migrated the admin build to Vite and updated the adapter build pipeline.
+* (tarikweiss) Upgraded several dependencies.
 
 ### 1.1.6 (2025-11-11)
 * (mcm1957) Standard test environment has been added.

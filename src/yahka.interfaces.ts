@@ -6,6 +6,7 @@ export interface IHasIHomeKitBridgeBinding {
 export interface IConversionFunction {
     toHomeKit(value: any): any;
     toIOBroker(value: any): any;
+    toIOBrokerBatched?(value: any, writer: (ioValue: any, callback: () => void) => void, callback: () => void): void;
 }
 
 export interface IInOutFunction {

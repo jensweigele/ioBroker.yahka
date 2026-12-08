@@ -12,6 +12,7 @@ import { TIoBrokerConversion_Map } from './conversion.map';
 import { TIoBrokerInOutFunction_Homematic_Dimmer_On, TIoBrokerInOutFunction_Homematic_Dimmer_Brightness } from './iofunc.homematic.dimmer';
 import { TIoBrokerConversion_Round } from './conversion.round';
 import { TIoBrokerConversion_Invert } from './conversion.invert';
+import { TIoBrokerConversion_RGBHexToHomeKit } from './conversion.rgb-hex';
 
 inOutFactory['ioBroker.State'] = TIoBrokerInOutFunction_State.create;
 inOutFactory['ioBroker.MultiState'] = TIoBrokerInOutFunction_MultiState.create;
@@ -45,3 +46,16 @@ conversionFactory['script'] = (adapter, param) => new TIoBrokerConversion_Script
 conversionFactory['map'] = TIoBrokerConversion_Map.create;
 conversionFactory['round'] = (adapter, _param) => new TIoBrokerConversion_Round(adapter);
 conversionFactory['invert'] = (adapter, _param) => new TIoBrokerConversion_Invert(adapter);
+function getRgbHexStateId(conversionParameters: any, inOutParameters: any): string | undefined {
+    if (typeof inOutParameters === 'string') {
+        return inOutParameters;
+    }
+    return typeof conversionParameters === 'string' ? conversionParameters : undefined;
+}
+
+conversionFactory['rgbHexToHomeKitHue'] = (adapter, param, inOutParam) =>
+    new TIoBrokerConversion_RGBHexToHomeKit(adapter, 'hue', getRgbHexStateId(param, inOutParam));
+conversionFactory['rgbHexToHomeKitSaturation'] = (adapter, param, inOutParam) =>
+    new TIoBrokerConversion_RGBHexToHomeKit(adapter, 'saturation', getRgbHexStateId(param, inOutParam));
+conversionFactory['rgbHexToHomeKitBrightness'] = (adapter, param, inOutParam) =>
+    new TIoBrokerConversion_RGBHexToHomeKit(adapter, 'brightness', getRgbHexStateId(param, inOutParam));
