@@ -14,6 +14,7 @@ import { I18n } from "@iobroker/gui-components";
 import { useSettings } from "../../context/SettingsContext";
 import { DeviceSidebar } from "../devices/DeviceSidebar";
 import { DeviceEditor } from "../devices/DeviceEditor";
+import yahkaLogo from "../../../../yahka.png";
 
 const SIDEBAR_WIDTH = 360;
 
@@ -44,7 +45,7 @@ export function YahkaConfig(): React.JSX.Element {
                     ) : null}
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
                         <img
-                            src="../yahka.png"
+                            src={yahkaLogo}
                             alt=""
                             style={{ height: 28, width: 28, objectFit: "contain" }}
                         />
