@@ -9,6 +9,9 @@
 ## Installation and Usage
 For details on how to install and configure this adapter, please see the [Wiki](https://github.com/jensweigele/ioBroker.yahka/wiki)
 
+> [!Important]
+> The adapter CANNOT be installed via GitHub: The adapter must be installed via the ioBroker repository (stable or latest).
+
 ## Prerequisites
 Before you can install the Adapter, you have to some packages (for Linux):
 `sudo apt-get install libavahi-compat-libdnssd-dev`
