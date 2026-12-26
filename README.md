@@ -21,6 +21,12 @@ If you want to be on the edge and test the latest beta, you could install the ad
 
 (Sometimes an additional upload (e.g. `iobroker upload yahka`) and adapter restart is necessary)
 
+## System health and object usage
+
+With compatible ioBroker Admin versions supporting state usage checks, System Health detects missing ioBroker states referenced by configured HomeKit devices and camera services. The Objects tab can show where a state is used. Disabled bindings are reported as inactive. Constant values and conversion scripts are not interpreted as state IDs.
+
+The usage check is also available for stopped Yahka instances with js-controller 8.0.1 or later and Admin 8.3.30 or later.
+
 ## Backup & Restore
 Attention: To be able to restore `ioBroker.yahka` on another system, in addition to the usual `iobroker backup` and `iobroker restore`, the `yahka.X.hapdata` folder under `/opt/iobroker/iobroker-data` must also be backuped and, if necessary, restored. [Wiki](https://github.com/jensweigele/ioBroker.yahka/wiki/ioBroker.yahka-auf-ein-anderes-System-umziehen) / [Issue](https://github.com/jensweigele/ioBroker.yahka/issues/176)
 
@@ -186,6 +192,9 @@ This repo includes one submodule, so before building you need to also close/init
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+
+### **WORK IN PROGRESS**
+- (Voodoo2man) Added HomeKit state reference reporting for System Health and the Objects tab, including stopped instances on compatible controllers.
 
 ### 1.1.6 (2025-11-11)
 * (mcm1957) Standard test environment has been added.

@@ -79,6 +79,8 @@
     "admin/",
     "main.js",
     "main.js.map",
+    "stateUsagesCollector.js",
+    "stateUsagesCollector.js.map",
     "LICENSE",
     "README.md",
     "io-package.json",
