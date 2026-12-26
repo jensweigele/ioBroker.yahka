@@ -7,7 +7,8 @@ let backendConfig = {
   target: 'node',
   mode: 'development',
   entry: {
-    'main': './main.ts'
+    'main': './main.ts',
+    'stateUsagesCollector': './stateUsagesCollector.ts'
   },
   module: {
     rules: [{

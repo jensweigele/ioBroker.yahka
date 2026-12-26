@@ -1,5 +1,6 @@
 /// <reference path="./typings/index.d.ts" />
 import { join } from 'node:path';
+import { handleStateUsagesMessage } from './shared/stateUsages';
 import { THomeKitIPCamera } from './yahka.homekit-ipcamera';
 import { Configuration } from './shared/yahka.configuration';
 import { functionFactory } from './yahka.functions/functions.factory';
@@ -118,6 +119,7 @@ export class TIOBrokerAdapter implements IHomeKitBridgeBindingFactory {
     }
 
     private handleMessage(obj: any) {
+        if (handleStateUsagesMessage(this.adapter, obj)) return;
         if (typeof obj === 'object' && obj?.message) {
             if (obj.command === 'send') {
                 // Send response in callback if required

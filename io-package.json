@@ -194,6 +194,12 @@
     "loglevel": "info",
     "type": "iot-systems",
     "compact": true,
+    "messagebox": true,
+    "supportedMessages": {
+      "custom": true,
+      "stateUsages": true
+    },
+    "stateUsagesCollector": "stateUsagesCollector.js",
     "connectionType": "local",
     "dataSource": "push",
     "osDependencies": {

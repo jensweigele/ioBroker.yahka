@@ -4,7 +4,7 @@ import { ioBroker_YahkaPageBuilder } from './pageBuilder/pageBuilder.main';
 type TIOBrokerAdminChangeCallback = (changeMarker?: boolean) => void;
 type TIOBrokerAdminSaveCallback = (settingsObject: any) => void;
 
-let resolveMethodForSettingsLoader: (value?: void | Thenable<void>) => void;
+let resolveMethodForSettingsLoader: (value?: void | PromiseLike<void>) => void;
 const ioBrokerSettingsLoaded = new Promise<void>((resolve, reject) => {
     resolveMethodForSettingsLoader = resolve;
 });
