@@ -1,9 +1,21 @@
+# no dot-directories except .github and .vscode
+.*/
+!.github/
+!.vscode/
+# shared agent setup; worktrees and local settings stay out
+!.claude/
+.claude/*
+!.claude/agents/
+!.claude/settings.json
+
+*.code-workspace
+# packed npm files
+*.tgz
+
 /.idea
 /node_modules
-/src/typings/globals
 /.tscache
 .DS_Store
-package-lock.json
 
 
 # ioBroker dev-server
@@ -11,3 +23,11 @@ package-lock.json
 
 #ignore .commitinfo created by ioBroker release script
 .commitinfo
+
+# adapter code, built from src with "npm run build" (io-package.json: common.nogit)
+/build/
+# settings page, built from src-admin with "npm run build:react"
+/admin/index_m.html
+/admin/assets/
+/src-admin/build/
+/src-admin/node_modules/
