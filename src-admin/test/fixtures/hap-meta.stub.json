@@ -1,0 +1,1307 @@
+{
+    "services": {
+        "Lightbulb": {
+            "type": "Lightbulb",
+            "characteristics": {
+                "On": {
+                    "uuid": "00000025-0000-1000-8000-0026BB765291",
+                    "name": "On",
+                    "displayName": "On",
+                    "optional": false,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr", "pw"]
+                    }
+                },
+                "Brightness": {
+                    "uuid": "00000008-0000-1000-8000-0026BB765291",
+                    "name": "Brightness",
+                    "displayName": "Brightness",
+                    "optional": true,
+                    "properties": {
+                        "format": "int",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "CharacteristicValueActiveTransitionCount": {
+                    "uuid": "0000024B-0000-1000-8000-0026BB765291",
+                    "name": "CharacteristicValueActiveTransitionCount",
+                    "displayName": "Characteristic Value Active Transition Count",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"]
+                    }
+                },
+                "CharacteristicValueTransitionControl": {
+                    "uuid": "00000143-0000-1000-8000-0026BB765291",
+                    "name": "CharacteristicValueTransitionControl",
+                    "displayName": "Characteristic Value Transition Control",
+                    "optional": true,
+                    "properties": {
+                        "format": "tlv8",
+                        "perms": ["pr", "pw", "wr"]
+                    }
+                },
+                "ColorTemperature": {
+                    "uuid": "000000CE-0000-1000-8000-0026BB765291",
+                    "name": "ColorTemperature",
+                    "displayName": "Color Temperature",
+                    "optional": true,
+                    "properties": {
+                        "format": "int",
+                        "perms": ["ev", "pr", "pw"],
+                        "minValue": 140,
+                        "maxValue": 500,
+                        "minStep": 1
+                    }
+                },
+                "Hue": {
+                    "uuid": "00000013-0000-1000-8000-0026BB765291",
+                    "name": "Hue",
+                    "displayName": "Hue",
+                    "optional": true,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "arcdegrees",
+                        "minValue": 0,
+                        "maxValue": 360,
+                        "minStep": 1
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                },
+                "Saturation": {
+                    "uuid": "0000002F-0000-1000-8000-0026BB765291",
+                    "name": "Saturation",
+                    "displayName": "Saturation",
+                    "optional": true,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "SupportedCharacteristicValueTransitionConfiguration": {
+                    "uuid": "00000144-0000-1000-8000-0026BB765291",
+                    "name": "SupportedCharacteristicValueTransitionConfiguration",
+                    "displayName": "Supported Characteristic Value Transition Configuration",
+                    "optional": true,
+                    "properties": {
+                        "format": "tlv8",
+                        "perms": ["pr"]
+                    }
+                }
+            }
+        },
+        "Switch": {
+            "type": "Switch",
+            "characteristics": {
+                "On": {
+                    "uuid": "00000025-0000-1000-8000-0026BB765291",
+                    "name": "On",
+                    "displayName": "On",
+                    "optional": false,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr", "pw"]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                }
+            }
+        },
+        "Outlet": {
+            "type": "Outlet",
+            "characteristics": {
+                "On": {
+                    "uuid": "00000025-0000-1000-8000-0026BB765291",
+                    "name": "On",
+                    "displayName": "On",
+                    "optional": false,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr", "pw"]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                },
+                "OutletInUse": {
+                    "uuid": "00000026-0000-1000-8000-0026BB765291",
+                    "name": "OutletInUse",
+                    "displayName": "Outlet In Use",
+                    "optional": true,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr"]
+                    }
+                }
+            }
+        },
+        "Thermostat": {
+            "type": "Thermostat",
+            "characteristics": {
+                "CurrentHeatingCoolingState": {
+                    "uuid": "0000000F-0000-1000-8000-0026BB765291",
+                    "name": "CurrentHeatingCoolingState",
+                    "displayName": "Current Heating Cooling State",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 2,
+                        "minStep": 1,
+                        "validValues": [0, 1, 2]
+                    },
+                    "validValueNames": {
+                        "0": "OFF",
+                        "1": "HEAT",
+                        "2": "COOL"
+                    }
+                },
+                "TargetHeatingCoolingState": {
+                    "uuid": "00000033-0000-1000-8000-0026BB765291",
+                    "name": "TargetHeatingCoolingState",
+                    "displayName": "Target Heating Cooling State",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr", "pw"],
+                        "minValue": 0,
+                        "maxValue": 3,
+                        "minStep": 1,
+                        "validValues": [0, 1, 2, 3]
+                    },
+                    "validValueNames": {
+                        "0": "OFF",
+                        "1": "HEAT",
+                        "2": "COOL",
+                        "3": "AUTO"
+                    }
+                },
+                "CurrentTemperature": {
+                    "uuid": "00000011-0000-1000-8000-0026BB765291",
+                    "name": "CurrentTemperature",
+                    "displayName": "Current Temperature",
+                    "optional": false,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr"],
+                        "unit": "celsius",
+                        "minValue": -270,
+                        "maxValue": 100,
+                        "minStep": 0.1
+                    }
+                },
+                "TargetTemperature": {
+                    "uuid": "00000035-0000-1000-8000-0026BB765291",
+                    "name": "TargetTemperature",
+                    "displayName": "Target Temperature",
+                    "optional": false,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "celsius",
+                        "minValue": 10,
+                        "maxValue": 38,
+                        "minStep": 0.1
+                    }
+                },
+                "TemperatureDisplayUnits": {
+                    "uuid": "00000036-0000-1000-8000-0026BB765291",
+                    "name": "TemperatureDisplayUnits",
+                    "displayName": "Temperature Display Units",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr", "pw"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                },
+                "CurrentRelativeHumidity": {
+                    "uuid": "00000010-0000-1000-8000-0026BB765291",
+                    "name": "CurrentRelativeHumidity",
+                    "displayName": "Current Relative Humidity",
+                    "optional": true,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "TargetRelativeHumidity": {
+                    "uuid": "00000034-0000-1000-8000-0026BB765291",
+                    "name": "TargetRelativeHumidity",
+                    "displayName": "Target Relative Humidity",
+                    "optional": true,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "CoolingThresholdTemperature": {
+                    "uuid": "0000000D-0000-1000-8000-0026BB765291",
+                    "name": "CoolingThresholdTemperature",
+                    "displayName": "Cooling Threshold Temperature",
+                    "optional": true,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "celsius",
+                        "minValue": 10,
+                        "maxValue": 35,
+                        "minStep": 0.1
+                    }
+                },
+                "HeatingThresholdTemperature": {
+                    "uuid": "00000012-0000-1000-8000-0026BB765291",
+                    "name": "HeatingThresholdTemperature",
+                    "displayName": "Heating Threshold Temperature",
+                    "optional": true,
+                    "properties": {
+                        "format": "float",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "celsius",
+                        "minValue": 0,
+                        "maxValue": 25,
+                        "minStep": 0.1
+                    }
+                }
+            }
+        },
+        "WindowCovering": {
+            "type": "WindowCovering",
+            "characteristics": {
+                "CurrentPosition": {
+                    "uuid": "0000006D-0000-1000-8000-0026BB765291",
+                    "name": "CurrentPosition",
+                    "displayName": "Current Position",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "PositionState": {
+                    "uuid": "00000072-0000-1000-8000-0026BB765291",
+                    "name": "PositionState",
+                    "displayName": "Position State",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 2,
+                        "minStep": 1,
+                        "validValues": [0, 1, 2]
+                    }
+                },
+                "TargetPosition": {
+                    "uuid": "0000007C-0000-1000-8000-0026BB765291",
+                    "name": "TargetPosition",
+                    "displayName": "Target Position",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "CurrentHorizontalTiltAngle": {
+                    "uuid": "0000006C-0000-1000-8000-0026BB765291",
+                    "name": "CurrentHorizontalTiltAngle",
+                    "displayName": "Current Horizontal Tilt Angle",
+                    "optional": true,
+                    "properties": {
+                        "format": "int",
+                        "perms": ["ev", "pr"],
+                        "unit": "arcdegrees",
+                        "minValue": -90,
+                        "maxValue": 90,
+                        "minStep": 1
+                    }
+                },
+                "TargetHorizontalTiltAngle": {
+                    "uuid": "0000007B-0000-1000-8000-0026BB765291",
+                    "name": "TargetHorizontalTiltAngle",
+                    "displayName": "Target Horizontal Tilt Angle",
+                    "optional": true,
+                    "properties": {
+                        "format": "int",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "arcdegrees",
+                        "minValue": -90,
+                        "maxValue": 90,
+                        "minStep": 1
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                },
+                "ObstructionDetected": {
+                    "uuid": "00000024-0000-1000-8000-0026BB765291",
+                    "name": "ObstructionDetected",
+                    "displayName": "Obstruction Detected",
+                    "optional": true,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr"]
+                    }
+                },
+                "HoldPosition": {
+                    "uuid": "0000006F-0000-1000-8000-0026BB765291",
+                    "name": "HoldPosition",
+                    "displayName": "Hold Position",
+                    "optional": true,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["pw"]
+                    }
+                },
+                "CurrentVerticalTiltAngle": {
+                    "uuid": "0000006E-0000-1000-8000-0026BB765291",
+                    "name": "CurrentVerticalTiltAngle",
+                    "displayName": "Current Vertical Tilt Angle",
+                    "optional": true,
+                    "properties": {
+                        "format": "int",
+                        "perms": ["ev", "pr"],
+                        "unit": "arcdegrees",
+                        "minValue": -90,
+                        "maxValue": 90,
+                        "minStep": 1
+                    }
+                },
+                "TargetVerticalTiltAngle": {
+                    "uuid": "0000007D-0000-1000-8000-0026BB765291",
+                    "name": "TargetVerticalTiltAngle",
+                    "displayName": "Target Vertical Tilt Angle",
+                    "optional": true,
+                    "properties": {
+                        "format": "int",
+                        "perms": ["ev", "pr", "pw"],
+                        "unit": "arcdegrees",
+                        "minValue": -90,
+                        "maxValue": 90,
+                        "minStep": 1
+                    }
+                }
+            }
+        },
+        "GarageDoorOpener": {
+            "type": "GarageDoorOpener",
+            "characteristics": {
+                "CurrentDoorState": {
+                    "uuid": "0000000E-0000-1000-8000-0026BB765291",
+                    "name": "CurrentDoorState",
+                    "displayName": "Current Door State",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 4,
+                        "minStep": 1,
+                        "validValues": [0, 1, 2, 3, 4]
+                    }
+                },
+                "TargetDoorState": {
+                    "uuid": "00000032-0000-1000-8000-0026BB765291",
+                    "name": "TargetDoorState",
+                    "displayName": "Target Door State",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr", "pw"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                },
+                "ObstructionDetected": {
+                    "uuid": "00000024-0000-1000-8000-0026BB765291",
+                    "name": "ObstructionDetected",
+                    "displayName": "Obstruction Detected",
+                    "optional": false,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr"]
+                    }
+                },
+                "LockCurrentState": {
+                    "uuid": "0000001D-0000-1000-8000-0026BB765291",
+                    "name": "LockCurrentState",
+                    "displayName": "Lock Current State",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 3,
+                        "minStep": 1,
+                        "validValues": [0, 1, 2, 3]
+                    }
+                },
+                "LockTargetState": {
+                    "uuid": "0000001E-0000-1000-8000-0026BB765291",
+                    "name": "LockTargetState",
+                    "displayName": "Lock Target State",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr", "pw"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                }
+            }
+        },
+        "MotionSensor": {
+            "type": "MotionSensor",
+            "characteristics": {
+                "MotionDetected": {
+                    "uuid": "00000022-0000-1000-8000-0026BB765291",
+                    "name": "MotionDetected",
+                    "displayName": "Motion Detected",
+                    "optional": false,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr"]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                },
+                "StatusActive": {
+                    "uuid": "00000075-0000-1000-8000-0026BB765291",
+                    "name": "StatusActive",
+                    "displayName": "Status Active",
+                    "optional": true,
+                    "properties": {
+                        "format": "bool",
+                        "perms": ["ev", "pr"]
+                    }
+                },
+                "StatusFault": {
+                    "uuid": "00000077-0000-1000-8000-0026BB765291",
+                    "name": "StatusFault",
+                    "displayName": "Status Fault",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                },
+                "StatusLowBattery": {
+                    "uuid": "00000079-0000-1000-8000-0026BB765291",
+                    "name": "StatusLowBattery",
+                    "displayName": "Status Low Battery",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                },
+                "StatusTampered": {
+                    "uuid": "0000007A-0000-1000-8000-0026BB765291",
+                    "name": "StatusTampered",
+                    "displayName": "Status Tampered",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                }
+            }
+        },
+        "Battery": {
+            "type": "Battery",
+            "characteristics": {
+                "StatusLowBattery": {
+                    "uuid": "00000079-0000-1000-8000-0026BB765291",
+                    "name": "StatusLowBattery",
+                    "displayName": "Status Low Battery",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 1,
+                        "minStep": 1,
+                        "validValues": [0, 1]
+                    }
+                },
+                "BatteryLevel": {
+                    "uuid": "00000068-0000-1000-8000-0026BB765291",
+                    "name": "BatteryLevel",
+                    "displayName": "Battery Level",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "unit": "percentage",
+                        "minValue": 0,
+                        "maxValue": 100,
+                        "minStep": 1
+                    }
+                },
+                "ChargingState": {
+                    "uuid": "0000008F-0000-1000-8000-0026BB765291",
+                    "name": "ChargingState",
+                    "displayName": "Charging State",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["ev", "pr"],
+                        "minValue": 0,
+                        "maxValue": 2,
+                        "minStep": 1,
+                        "validValues": [0, 1, 2]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                }
+            }
+        },
+        "Community: NotificationService": {
+            "type": "Community: NotificationService",
+            "characteristics": {
+                "Community: NotificationCode": {
+                    "uuid": "381C47A3-CB06-4177-8E3D-A1B4C22EB031",
+                    "name": "Community: NotificationCode",
+                    "displayName": "Notification Code",
+                    "optional": false,
+                    "properties": {
+                        "format": "uint8",
+                        "perms": ["pr", "pw", "ev"],
+                        "minValue": 0,
+                        "maxValue": 255,
+                        "minStep": 1
+                    }
+                },
+                "Community: NotificationText": {
+                    "uuid": "e244ca80-813e-423a-86bd-02f293b857a0",
+                    "name": "Community: NotificationText",
+                    "displayName": "Notification Text",
+                    "optional": false,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr", "ev"]
+                    }
+                },
+                "Community: LastEventTime": {
+                    "uuid": "E863F11A-079E-48FF-8F27-9C2605A29F52",
+                    "name": "Community: LastEventTime",
+                    "displayName": "Last Event Time",
+                    "optional": true,
+                    "properties": {
+                        "format": "uint32",
+                        "perms": ["pr", "ev"]
+                    }
+                },
+                "Name": {
+                    "uuid": "00000023-0000-1000-8000-0026BB765291",
+                    "name": "Name",
+                    "displayName": "Name",
+                    "optional": true,
+                    "properties": {
+                        "format": "string",
+                        "perms": ["pr"],
+                        "maxLen": 64
+                    }
+                }
+            }
+        }
+    },
+    "characteristics": {
+        "Name": {
+            "uuid": "00000023-0000-1000-8000-0026BB765291",
+            "name": "Name",
+            "displayName": "Name",
+            "optional": true,
+            "properties": {
+                "format": "string",
+                "perms": ["pr"],
+                "maxLen": 64
+            }
+        },
+        "Community: NotificationCode": {
+            "uuid": "381C47A3-CB06-4177-8E3D-A1B4C22EB031",
+            "name": "Community: NotificationCode",
+            "displayName": "Notification Code",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["pr", "pw", "ev"],
+                "minValue": 0,
+                "maxValue": 255,
+                "minStep": 1
+            }
+        },
+        "Community: NotificationText": {
+            "uuid": "e244ca80-813e-423a-86bd-02f293b857a0",
+            "name": "Community: NotificationText",
+            "displayName": "Notification Text",
+            "optional": true,
+            "properties": {
+                "format": "string",
+                "perms": ["pr", "ev"]
+            }
+        },
+        "Community: LastEventTime": {
+            "uuid": "E863F11A-079E-48FF-8F27-9C2605A29F52",
+            "name": "Community: LastEventTime",
+            "displayName": "Last Event Time",
+            "optional": true,
+            "properties": {
+                "format": "uint32",
+                "perms": ["pr", "ev"]
+            }
+        },
+        "Community: Timestamp": {
+            "uuid": "FF000001-0000-1000-8000-135D67EC4377",
+            "name": "Community: Timestamp",
+            "displayName": "Timestamp",
+            "optional": true,
+            "properties": {
+                "format": "string",
+                "perms": ["pr", "pw", "ev"]
+            }
+        },
+        "Community: Watts": {
+            "uuid": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+            "name": "Community: Watts",
+            "displayName": "Consumption",
+            "optional": true,
+            "properties": {
+                "format": "uint16",
+                "perms": ["pr", "ev"],
+                "unit": "W",
+                "minValue": 0,
+                "maxValue": 65535,
+                "minStep": 1
+            }
+        },
+        "Brightness": {
+            "uuid": "00000008-0000-1000-8000-0026BB765291",
+            "name": "Brightness",
+            "displayName": "Brightness",
+            "optional": true,
+            "properties": {
+                "format": "int",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "Hue": {
+            "uuid": "00000013-0000-1000-8000-0026BB765291",
+            "name": "Hue",
+            "displayName": "Hue",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "arcdegrees",
+                "minValue": 0,
+                "maxValue": 360,
+                "minStep": 1
+            }
+        },
+        "On": {
+            "uuid": "00000025-0000-1000-8000-0026BB765291",
+            "name": "On",
+            "displayName": "On",
+            "optional": true,
+            "properties": {
+                "format": "bool",
+                "perms": ["ev", "pr", "pw"]
+            }
+        },
+        "CharacteristicValueActiveTransitionCount": {
+            "uuid": "0000024B-0000-1000-8000-0026BB765291",
+            "name": "CharacteristicValueActiveTransitionCount",
+            "displayName": "Characteristic Value Active Transition Count",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"]
+            }
+        },
+        "CharacteristicValueTransitionControl": {
+            "uuid": "00000143-0000-1000-8000-0026BB765291",
+            "name": "CharacteristicValueTransitionControl",
+            "displayName": "Characteristic Value Transition Control",
+            "optional": true,
+            "properties": {
+                "format": "tlv8",
+                "perms": ["pr", "pw", "wr"]
+            }
+        },
+        "ColorTemperature": {
+            "uuid": "000000CE-0000-1000-8000-0026BB765291",
+            "name": "ColorTemperature",
+            "displayName": "Color Temperature",
+            "optional": true,
+            "properties": {
+                "format": "int",
+                "perms": ["ev", "pr", "pw"],
+                "minValue": 140,
+                "maxValue": 500,
+                "minStep": 1
+            }
+        },
+        "Saturation": {
+            "uuid": "0000002F-0000-1000-8000-0026BB765291",
+            "name": "Saturation",
+            "displayName": "Saturation",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "SupportedCharacteristicValueTransitionConfiguration": {
+            "uuid": "00000144-0000-1000-8000-0026BB765291",
+            "name": "SupportedCharacteristicValueTransitionConfiguration",
+            "displayName": "Supported Characteristic Value Transition Configuration",
+            "optional": true,
+            "properties": {
+                "format": "tlv8",
+                "perms": ["pr"]
+            }
+        },
+        "OutletInUse": {
+            "uuid": "00000026-0000-1000-8000-0026BB765291",
+            "name": "OutletInUse",
+            "displayName": "Outlet In Use",
+            "optional": true,
+            "properties": {
+                "format": "bool",
+                "perms": ["ev", "pr"]
+            }
+        },
+        "CurrentHeatingCoolingState": {
+            "uuid": "0000000F-0000-1000-8000-0026BB765291",
+            "name": "CurrentHeatingCoolingState",
+            "displayName": "Current Heating Cooling State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 2,
+                "minStep": 1,
+                "validValues": [0, 1, 2]
+            },
+            "validValueNames": {
+                "0": "OFF",
+                "1": "HEAT",
+                "2": "COOL"
+            }
+        },
+        "TargetHeatingCoolingState": {
+            "uuid": "00000033-0000-1000-8000-0026BB765291",
+            "name": "TargetHeatingCoolingState",
+            "displayName": "Target Heating Cooling State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr", "pw"],
+                "minValue": 0,
+                "maxValue": 3,
+                "minStep": 1,
+                "validValues": [0, 1, 2, 3]
+            },
+            "validValueNames": {
+                "0": "OFF",
+                "1": "HEAT",
+                "2": "COOL",
+                "3": "AUTO"
+            }
+        },
+        "CurrentTemperature": {
+            "uuid": "00000011-0000-1000-8000-0026BB765291",
+            "name": "CurrentTemperature",
+            "displayName": "Current Temperature",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr"],
+                "unit": "celsius",
+                "minValue": -270,
+                "maxValue": 100,
+                "minStep": 0.1
+            }
+        },
+        "TargetTemperature": {
+            "uuid": "00000035-0000-1000-8000-0026BB765291",
+            "name": "TargetTemperature",
+            "displayName": "Target Temperature",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "celsius",
+                "minValue": 10,
+                "maxValue": 38,
+                "minStep": 0.1
+            }
+        },
+        "TemperatureDisplayUnits": {
+            "uuid": "00000036-0000-1000-8000-0026BB765291",
+            "name": "TemperatureDisplayUnits",
+            "displayName": "Temperature Display Units",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr", "pw"],
+                "minValue": 0,
+                "maxValue": 1,
+                "minStep": 1,
+                "validValues": [0, 1]
+            }
+        },
+        "CurrentRelativeHumidity": {
+            "uuid": "00000010-0000-1000-8000-0026BB765291",
+            "name": "CurrentRelativeHumidity",
+            "displayName": "Current Relative Humidity",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "TargetRelativeHumidity": {
+            "uuid": "00000034-0000-1000-8000-0026BB765291",
+            "name": "TargetRelativeHumidity",
+            "displayName": "Target Relative Humidity",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "CoolingThresholdTemperature": {
+            "uuid": "0000000D-0000-1000-8000-0026BB765291",
+            "name": "CoolingThresholdTemperature",
+            "displayName": "Cooling Threshold Temperature",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "celsius",
+                "minValue": 10,
+                "maxValue": 35,
+                "minStep": 0.1
+            }
+        },
+        "HeatingThresholdTemperature": {
+            "uuid": "00000012-0000-1000-8000-0026BB765291",
+            "name": "HeatingThresholdTemperature",
+            "displayName": "Heating Threshold Temperature",
+            "optional": true,
+            "properties": {
+                "format": "float",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "celsius",
+                "minValue": 0,
+                "maxValue": 25,
+                "minStep": 0.1
+            }
+        },
+        "CurrentPosition": {
+            "uuid": "0000006D-0000-1000-8000-0026BB765291",
+            "name": "CurrentPosition",
+            "displayName": "Current Position",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "PositionState": {
+            "uuid": "00000072-0000-1000-8000-0026BB765291",
+            "name": "PositionState",
+            "displayName": "Position State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 2,
+                "minStep": 1,
+                "validValues": [0, 1, 2]
+            }
+        },
+        "TargetPosition": {
+            "uuid": "0000007C-0000-1000-8000-0026BB765291",
+            "name": "TargetPosition",
+            "displayName": "Target Position",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "CurrentHorizontalTiltAngle": {
+            "uuid": "0000006C-0000-1000-8000-0026BB765291",
+            "name": "CurrentHorizontalTiltAngle",
+            "displayName": "Current Horizontal Tilt Angle",
+            "optional": true,
+            "properties": {
+                "format": "int",
+                "perms": ["ev", "pr"],
+                "unit": "arcdegrees",
+                "minValue": -90,
+                "maxValue": 90,
+                "minStep": 1
+            }
+        },
+        "TargetHorizontalTiltAngle": {
+            "uuid": "0000007B-0000-1000-8000-0026BB765291",
+            "name": "TargetHorizontalTiltAngle",
+            "displayName": "Target Horizontal Tilt Angle",
+            "optional": true,
+            "properties": {
+                "format": "int",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "arcdegrees",
+                "minValue": -90,
+                "maxValue": 90,
+                "minStep": 1
+            }
+        },
+        "ObstructionDetected": {
+            "uuid": "00000024-0000-1000-8000-0026BB765291",
+            "name": "ObstructionDetected",
+            "displayName": "Obstruction Detected",
+            "optional": true,
+            "properties": {
+                "format": "bool",
+                "perms": ["ev", "pr"]
+            }
+        },
+        "HoldPosition": {
+            "uuid": "0000006F-0000-1000-8000-0026BB765291",
+            "name": "HoldPosition",
+            "displayName": "Hold Position",
+            "optional": true,
+            "properties": {
+                "format": "bool",
+                "perms": ["pw"]
+            }
+        },
+        "CurrentVerticalTiltAngle": {
+            "uuid": "0000006E-0000-1000-8000-0026BB765291",
+            "name": "CurrentVerticalTiltAngle",
+            "displayName": "Current Vertical Tilt Angle",
+            "optional": true,
+            "properties": {
+                "format": "int",
+                "perms": ["ev", "pr"],
+                "unit": "arcdegrees",
+                "minValue": -90,
+                "maxValue": 90,
+                "minStep": 1
+            }
+        },
+        "TargetVerticalTiltAngle": {
+            "uuid": "0000007D-0000-1000-8000-0026BB765291",
+            "name": "TargetVerticalTiltAngle",
+            "displayName": "Target Vertical Tilt Angle",
+            "optional": true,
+            "properties": {
+                "format": "int",
+                "perms": ["ev", "pr", "pw"],
+                "unit": "arcdegrees",
+                "minValue": -90,
+                "maxValue": 90,
+                "minStep": 1
+            }
+        },
+        "CurrentDoorState": {
+            "uuid": "0000000E-0000-1000-8000-0026BB765291",
+            "name": "CurrentDoorState",
+            "displayName": "Current Door State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 4,
+                "minStep": 1,
+                "validValues": [0, 1, 2, 3, 4]
+            }
+        },
+        "TargetDoorState": {
+            "uuid": "00000032-0000-1000-8000-0026BB765291",
+            "name": "TargetDoorState",
+            "displayName": "Target Door State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr", "pw"],
+                "minValue": 0,
+                "maxValue": 1,
+                "minStep": 1,
+                "validValues": [0, 1]
+            }
+        },
+        "LockCurrentState": {
+            "uuid": "0000001D-0000-1000-8000-0026BB765291",
+            "name": "LockCurrentState",
+            "displayName": "Lock Current State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 3,
+                "minStep": 1,
+                "validValues": [0, 1, 2, 3]
+            }
+        },
+        "LockTargetState": {
+            "uuid": "0000001E-0000-1000-8000-0026BB765291",
+            "name": "LockTargetState",
+            "displayName": "Lock Target State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr", "pw"],
+                "minValue": 0,
+                "maxValue": 1,
+                "minStep": 1,
+                "validValues": [0, 1]
+            }
+        },
+        "MotionDetected": {
+            "uuid": "00000022-0000-1000-8000-0026BB765291",
+            "name": "MotionDetected",
+            "displayName": "Motion Detected",
+            "optional": true,
+            "properties": {
+                "format": "bool",
+                "perms": ["ev", "pr"]
+            }
+        },
+        "StatusActive": {
+            "uuid": "00000075-0000-1000-8000-0026BB765291",
+            "name": "StatusActive",
+            "displayName": "Status Active",
+            "optional": true,
+            "properties": {
+                "format": "bool",
+                "perms": ["ev", "pr"]
+            }
+        },
+        "StatusFault": {
+            "uuid": "00000077-0000-1000-8000-0026BB765291",
+            "name": "StatusFault",
+            "displayName": "Status Fault",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 1,
+                "minStep": 1,
+                "validValues": [0, 1]
+            }
+        },
+        "StatusLowBattery": {
+            "uuid": "00000079-0000-1000-8000-0026BB765291",
+            "name": "StatusLowBattery",
+            "displayName": "Status Low Battery",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 1,
+                "minStep": 1,
+                "validValues": [0, 1]
+            }
+        },
+        "StatusTampered": {
+            "uuid": "0000007A-0000-1000-8000-0026BB765291",
+            "name": "StatusTampered",
+            "displayName": "Status Tampered",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 1,
+                "minStep": 1,
+                "validValues": [0, 1]
+            }
+        },
+        "BatteryLevel": {
+            "uuid": "00000068-0000-1000-8000-0026BB765291",
+            "name": "BatteryLevel",
+            "displayName": "Battery Level",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "unit": "percentage",
+                "minValue": 0,
+                "maxValue": 100,
+                "minStep": 1
+            }
+        },
+        "ChargingState": {
+            "uuid": "0000008F-0000-1000-8000-0026BB765291",
+            "name": "ChargingState",
+            "displayName": "Charging State",
+            "optional": true,
+            "properties": {
+                "format": "uint8",
+                "perms": ["ev", "pr"],
+                "minValue": 0,
+                "maxValue": 2,
+                "minStep": 1,
+                "validValues": [0, 1, 2]
+            }
+        }
+    }
+}

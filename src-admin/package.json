@@ -1,0 +1,37 @@
+{
+    "name": "iobroker-admin-component-yahka",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "description": "Settings page of ioBroker.yahka. \"npm run build:react\" in the adapter folder builds it into ../admin/.",
+    "scripts": {
+        "start": "vite",
+        "build": "tsc && vite build",
+        "watch": "vite build --watch --mode watch",
+        "check": "tsc",
+        "test": "vitest run",
+        "lint": "eslint -c eslint.config.mjs . --max-warnings 20"
+    },
+    "devDependencies": {
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.1",
+        "@mui/icons-material": "^9.6.0",
+        "@mui/material": "^9.6.0",
+        "@testing-library/react": "^16.3.3",
+        "@types/node": "^24.19.5",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.4.0",
+        "esbuild": "^0.28.2",
+        "jsdom": "^31.3.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.6",
+        "vitest": "^5.1.2"
+    },
+    "dependencies": {
+        "@iobroker/gui-components": "10.8.2",
+        "@iobroker/type-detector": "~6.4.0"
+    }
+}

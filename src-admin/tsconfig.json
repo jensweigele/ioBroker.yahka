@@ -1,0 +1,25 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "useDefineForClassFields": true,
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "allowJs": false,
+        "skipLibCheck": true,
+        "allowSyntheticDefaultImports": true,
+        "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "jsx": "react-jsx",
+        "types": ["node"],
+        "paths": {
+            "@yahka/shared-config": ["../src/shared/config/index.ts"],
+            "@yahka/autoconfig": ["../src/shared/autoconfig/index.ts"],
+            "@yahka/hap-meta": ["../build/hap-meta.json"]
+        }
+    },
+    "include": ["src", "test", "vite.config.ts", "vitest.config.ts"]
+}
