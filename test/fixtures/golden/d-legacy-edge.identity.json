@@ -1,0 +1,84 @@
+{
+  "published": [
+    {
+      "kind": "bridge",
+      "displayName": "Yahka-0",
+      "UUID": "5df4d862-7e9d-4a5f-8dff-4de7cd0a3787",
+      "category": 1,
+      "services": [
+        {
+          "UUID": "0000003E-0000-1000-8000-0026BB765291",
+          "subtype": null
+        }
+      ],
+      "publish": {
+        "username": "aa:bb:cc:dd:ee:01",
+        "port": 51826,
+        "pincode": "123-45-678",
+        "category": 2,
+        "advertiser": "bonjour-hap",
+        "bind": "<undefined>"
+      },
+      "allowInsecureRequest": "<undefined>",
+      "bridgedAccessories": [
+        {
+          "displayName": "Lampe",
+          "UUID": "c8c660e8-1a91-49e9-98af-6a60b62a360f",
+          "category": 1,
+          "services": [
+            {
+              "UUID": "0000003E-0000-1000-8000-0026BB765291",
+              "subtype": null
+            },
+            {
+              "UUID": "00000049-0000-1000-8000-0026BB765291",
+              "subtype": ""
+            }
+          ]
+        },
+        {
+          "displayName": "Lampe_1",
+          "UUID": "42b46860-e620-4f90-9a25-b48eefc15239",
+          "category": 1,
+          "services": [
+            {
+              "UUID": "0000003E-0000-1000-8000-0026BB765291",
+              "subtype": null
+            },
+            {
+              "UUID": "00000047-0000-1000-8000-0026BB765291",
+              "subtype": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "accessory",
+      "displayName": "Heizung Keller",
+      "UUID": "59eebe07-edf9-45f7-a316-bff2efe94b07",
+      "category": 1,
+      "services": [
+        {
+          "UUID": "0000003E-0000-1000-8000-0026BB765291",
+          "subtype": null
+        },
+        {
+          "UUID": "0000004A-0000-1000-8000-0026BB765291",
+          "subtype": ""
+        }
+      ],
+      "publish": {
+        "username": "aa:bb:cc:dd:ee:02",
+        "port": 0,
+        "pincode": "234-56-789",
+        "category": 9,
+        "advertiser": "ciao",
+        "bind": ""
+      },
+      "allowInsecureRequest": "<undefined>"
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

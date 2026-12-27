@@ -1,0 +1,96 @@
+{
+  "_source": "Hand-written heating group (virtual device HmIP-HEATING) in the style of the HmIP-eTRV-2 fixtures, made-up ids and names; not an export.",
+  "objects": {
+    "hm-rpc.2.INT0000001": {
+      "_id": "hm-rpc.2.INT0000001",
+      "type": "device",
+      "common": {
+        "name": "Heating group Test"
+      },
+      "native": {
+        "TYPE": "HmIP-HEATING"
+      }
+    },
+    "hm-rpc.2.INT0000001.1": {
+      "_id": "hm-rpc.2.INT0000001.1",
+      "type": "channel",
+      "common": {
+        "name": "HEATING_CLIMATECONTROL_TRANSCEIVER"
+      },
+      "native": {
+        "TYPE": "HEATING_CLIMATECONTROL_TRANSCEIVER"
+      }
+    },
+    "hm-rpc.2.INT0000001.1.ACTUAL_TEMPERATURE": {
+      "_id": "hm-rpc.2.INT0000001.1.ACTUAL_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "ACTUAL_TEMPERATURE",
+        "role": "value.temperature",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "°C"
+      },
+      "native": {}
+    },
+    "hm-rpc.2.INT0000001.1.SET_POINT_TEMPERATURE": {
+      "_id": "hm-rpc.2.INT0000001.1.SET_POINT_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "SET_POINT_TEMPERATURE",
+        "role": "level.temperature",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "°C",
+        "min": 4.5,
+        "max": 30.5
+      },
+      "native": {}
+    },
+    "hm-rpc.2.INT0000001.1.SET_POINT_MODE": {
+      "_id": "hm-rpc.2.INT0000001.1.SET_POINT_MODE",
+      "type": "state",
+      "common": {
+        "name": "SET_POINT_MODE",
+        "role": "level.mode.thermostat",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 0,
+        "max": 3
+      },
+      "native": {}
+    },
+    "hm-rpc.2.INT0000001.1.CONTROL_MODE": {
+      "_id": "hm-rpc.2.INT0000001.1.CONTROL_MODE",
+      "type": "state",
+      "common": {
+        "name": "CONTROL_MODE",
+        "role": "indicator",
+        "type": "number",
+        "read": false,
+        "write": true,
+        "min": 0,
+        "max": 3
+      },
+      "native": {}
+    },
+    "hm-rpc.2.INT0000001.1.LEVEL": {
+      "_id": "hm-rpc.2.INT0000001.1.LEVEL",
+      "type": "state",
+      "common": {
+        "name": "LEVEL",
+        "role": "value.valve",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      },
+      "native": {}
+    }
+  }
+}

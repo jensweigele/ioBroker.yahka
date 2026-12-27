@@ -1,0 +1,71 @@
+[
+  {
+    "deviceId": "hm-rpc.0.00AAABBBA74CCC",
+    "room": "",
+    "manufacturer": "eQ-3",
+    "model": "HomeMatic IP",
+    "serial": "00AAABBBA74CCC",
+    "firmware": "",
+    "key": "hm-rpc.0.00AAABBBA74CCC|main",
+    "name": "HmIP-BROLL",
+    "category": 14,
+    "status": "ok",
+    "notes": [],
+    "missing": [],
+    "services": [
+      {
+        "name": "HmIP-BROLL",
+        "type": "WindowCovering",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "TargetPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.homematic.WindowCovering.TargetPosition",
+            "inOutParameters": [
+              "hm-rpc.0.00AAABBBA74CCC.4.LEVEL",
+              "hm-rpc.0.00AAABBBA74CCC.4.PROCESS"
+            ],
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "CurrentPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.00AAABBBA74CCC.3.LEVEL",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "PositionState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.00AAABBBA74CCC.4.ACTIVITY_STATE",
+            "conversionFunction": "HomematicDirectionToHomekitPositionState"
+          },
+          {
+            "name": "HoldPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.00AAABBBA74CCC.4.STOP",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "blind"
+    ],
+    "stateIds": [
+      "hm-rpc.0.00AAABBBA74CCC.4.LEVEL",
+      "hm-rpc.0.00AAABBBA74CCC.4.PROCESS",
+      "hm-rpc.0.00AAABBBA74CCC.3.LEVEL",
+      "hm-rpc.0.00AAABBBA74CCC.4.ACTIVITY_STATE",
+      "hm-rpc.0.00AAABBBA74CCC.4.STOP"
+    ],
+    "defaultChecked": true,
+    "availability": {
+      "state": "hm-rpc.0.00AAABBBA74CCC.0.UNREACH",
+      "conversion": "invert"
+    }
+  }
+]

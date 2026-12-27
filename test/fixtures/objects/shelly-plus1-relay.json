@@ -1,0 +1,60 @@
+{
+  "_source": "ioBroker.shelly gen2/shellyplus1.ts -> gen2-helper.ts addSwitch(...,0,false); Power/Voltage/Current/Energy only on PM variants",
+  "objects": {
+    "shelly.0.shellyplus1#441793A1B2C3#1": {
+      "_id": "shelly.0.shellyplus1#441793A1B2C3#1",
+      "type": "device",
+      "common": {
+        "name": "Shelly Plus 1"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus1#441793A1B2C3#1.Relay0": {
+      "_id": "shelly.0.shellyplus1#441793A1B2C3#1.Relay0",
+      "type": "channel",
+      "common": {
+        "name": "Relay0"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.Switch": {
+      "_id": "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.Switch",
+      "type": "state",
+      "common": {
+        "name": "Switch",
+        "role": "switch",
+        "type": "boolean",
+        "read": true,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.temperatureC": {
+      "_id": "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.temperatureC",
+      "type": "state",
+      "common": {
+        "name": "temperatureC",
+        "role": "value.temperature",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "°C"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus1#441793A1B2C3#1.online": {
+      "_id": "shelly.0.shellyplus1#441793A1B2C3#1.online",
+      "type": "state",
+      "common": {
+        "name": "Online",
+        "role": "indicator.reachable",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  }
+}

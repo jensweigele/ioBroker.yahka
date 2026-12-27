@@ -1,0 +1,65 @@
+{
+  "published": [
+    {
+      "kind": "bridge",
+      "displayName": "Yahka-0",
+      "UUID": "5df4d862-7e9d-4a5f-8dff-4de7cd0a3787",
+      "category": 1,
+      "services": [
+        {
+          "UUID": "0000003E-0000-1000-8000-0026BB765291",
+          "subtype": null
+        }
+      ],
+      "publish": {
+        "username": "3c:a1:7e:52:0b:d4",
+        "port": 0,
+        "pincode": "123-45-678",
+        "category": 2,
+        "advertiser": "avahi",
+        "bind": "<undefined>"
+      },
+      "allowInsecureRequest": "<undefined>",
+      "bridgedAccessories": []
+    },
+    {
+      "kind": "accessory",
+      "displayName": "Haustür Kamera",
+      "UUID": "fc8c4221-3c99-40b8-9488-fa1b8ebba141",
+      "category": 1,
+      "services": [
+        {
+          "UUID": "0000003E-0000-1000-8000-0026BB765291",
+          "subtype": null
+        },
+        {
+          "UUID": "00000112-0000-1000-8000-0026BB765291",
+          "subtype": ""
+        },
+        {
+          "UUID": "00000110-0000-1000-8000-0026BB765291",
+          "subtype": "0"
+        },
+        {
+          "UUID": "00000110-0000-1000-8000-0026BB765291",
+          "subtype": "1"
+        },
+        {
+          "UUID": "00000085-0000-1000-8000-0026BB765291",
+          "subtype": "motion"
+        }
+      ],
+      "publish": {
+        "username": "a2:4f:19:c7:3e:88",
+        "port": 0,
+        "pincode": "123-45-678",
+        "category": 17,
+        "advertiser": "avahi",
+        "bind": "<undefined>"
+      },
+      "allowInsecureRequest": false
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

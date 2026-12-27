@@ -1,0 +1,177 @@
+{
+  "_source": "authored from hm-rpc roles, to verify against a real dump (classic HM-CC-RT-DN, channel 4; ids, ranges and roles transcribed from ioBroker.hm-rpc src/lib/roles.ts from memory, serial invented)",
+  "objects": {
+    "hm-rpc.0.NEQ0123456": {
+      "_id": "hm-rpc.0.NEQ0123456",
+      "type": "device",
+      "common": {
+        "name": "HM-CC-RT-DN"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.0": {
+      "_id": "hm-rpc.0.NEQ0123456.0",
+      "type": "channel",
+      "common": {
+        "name": "MAINTENANCE"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.0.UNREACH": {
+      "_id": "hm-rpc.0.NEQ0123456.0.UNREACH",
+      "type": "state",
+      "common": {
+        "name": "UNREACH",
+        "role": "indicator.unreach",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.0.LOWBAT": {
+      "_id": "hm-rpc.0.NEQ0123456.0.LOWBAT",
+      "type": "state",
+      "common": {
+        "name": "LOWBAT",
+        "role": "indicator.lowbat",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4": {
+      "_id": "hm-rpc.0.NEQ0123456.4",
+      "type": "channel",
+      "common": {
+        "name": "CLIMATECONTROL_RT_TRANSCEIVER"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.ACTUAL_TEMPERATURE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.ACTUAL_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "ACTUAL_TEMPERATURE",
+        "role": "value.temperature",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "°C"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.AUTO_MODE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.AUTO_MODE",
+      "type": "state",
+      "common": {
+        "name": "AUTO_MODE",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.BOOST_MODE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.BOOST_MODE",
+      "type": "state",
+      "common": {
+        "name": "BOOST_MODE",
+        "role": "switch.mode.boost",
+        "type": "boolean",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.CONTROL_MODE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.CONTROL_MODE",
+      "type": "state",
+      "common": {
+        "name": "CONTROL_MODE",
+        "role": "indicator",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 3,
+        "states": {
+          "0": "AUTO-MODE",
+          "1": "MANU-MODE",
+          "2": "PARTY-MODE",
+          "3": "BOOST-MODE"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.MANU_MODE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.MANU_MODE",
+      "type": "state",
+      "common": {
+        "name": "MANU_MODE",
+        "role": "level.temperature",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "°C",
+        "min": 4.5,
+        "max": 30.5
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.SET_TEMPERATURE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.SET_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "SET_TEMPERATURE",
+        "role": "level.temperature",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "°C",
+        "min": 4.5,
+        "max": 30.5
+      },
+      "native": {}
+    },
+    "hm-rpc.0.NEQ0123456.4.VALVE_STATE": {
+      "_id": "hm-rpc.0.NEQ0123456.4.VALVE_STATE",
+      "type": "state",
+      "common": {
+        "name": "VALVE_STATE",
+        "role": "value.valve",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "%",
+        "min": 0,
+        "max": 99
+      },
+      "native": {}
+    },
+    "enum.rooms.bath": {
+      "_id": "enum.rooms.bath",
+      "type": "enum",
+      "common": {
+        "name": "bath",
+        "members": [
+          "hm-rpc.0.NEQ0123456"
+        ]
+      },
+      "native": {}
+    },
+    "enum.functions.heating": {
+      "_id": "enum.functions.heating",
+      "type": "enum",
+      "common": {
+        "name": "heating",
+        "members": [
+          "hm-rpc.0.NEQ0123456"
+        ]
+      },
+      "native": {}
+    }
+  }
+}

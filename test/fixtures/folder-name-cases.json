@@ -1,0 +1,56 @@
+[
+  {
+    "title": "levels",
+    "folder": "EG/Bad",
+    "name": "Heizung",
+    "expected": "EG / Bad / Heizung"
+  },
+  {
+    "title": "hyphen in a folder",
+    "folder": "Zimmer - A",
+    "name": "Licht",
+    "expected": "Zimmer - A / Licht"
+  },
+  {
+    "title": "top level",
+    "folder": "",
+    "name": "Licht",
+    "expected": "Licht"
+  },
+  {
+    "title": "umlauts",
+    "folder": "Küche",
+    "name": "Öfen",
+    "expected": "Küche / Öfen"
+  },
+  {
+    "title": "emoji in folders",
+    "folder": "🏠/Bad 🛁",
+    "name": "Licht",
+    "expected": "Bad / Licht"
+  },
+  {
+    "title": "emoji in the name",
+    "folder": "EG",
+    "name": "Licht 💡",
+    "expected": "EG / Licht"
+  },
+  {
+    "title": "brackets",
+    "folder": "Haus (alt)",
+    "name": "Bad (OG)",
+    "expected": "Haus (alt) / Bad OG"
+  },
+  {
+    "title": "outer level goes first",
+    "folder": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "name": "Licht",
+    "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb / Licht"
+  },
+  {
+    "title": "umlauts count as two bytes, too long",
+    "folder": "üüüüüüüüüüüüüüüüüüüüüüüüüüüü",
+    "name": "Licht",
+    "expected": "Licht"
+  }
+]

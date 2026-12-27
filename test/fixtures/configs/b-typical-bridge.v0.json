@@ -1,0 +1,295 @@
+{
+  "firstTimeInitialized": true,
+  "bridge": {
+    "configType": "bridge",
+    "ident": "Yahka-0",
+    "name": "Yahka-0",
+    "manufacturer": "",
+    "model": "",
+    "serial": "Yahka-0",
+    "firmware": "",
+    "username": "3c:a1:7e:52:0b:d4",
+    "pincode": "123-45-678",
+    "port": 0,
+    "interface": "",
+    "useLegacyAdvertiser": false,
+    "useCiaoAdvertiser": false,
+    "verboseLogging": false,
+    "devices": [
+      {
+        "configType": "customdevice",
+        "enabled": true,
+        "name": "Wohnzimmer Licht",
+        "category": 5,
+        "manufacturer": "Philips",
+        "model": "LCT015",
+        "serial": "",
+        "firmware": "",
+        "groupString": "Wohnzimmer",
+        "availableState": "",
+        "services": [
+          {
+            "name": "Wohnzimmer Licht",
+            "type": "Lightbulb",
+            "subType": "",
+            "linkTo": "",
+            "isPrimary": false,
+            "isHidden": false,
+            "characteristics": [
+              {
+                "name": "Name",
+                "enabled": true,
+                "inOutFunction": "const",
+                "inOutParameters": "Wohnzimmer Licht",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "On",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hue.0.Wohnzimmer_Licht.on",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "Brightness",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State.Defered",
+                "inOutParameters": "hue.0.Wohnzimmer_Licht.bri",
+                "conversionFunction": "scaleInt",
+                "conversionParameters": {
+                  "homekit.min": 0,
+                  "homekit.max": 100,
+                  "iobroker.min": 0,
+                  "iobroker.max": 254
+                }
+              },
+              {
+                "name": "Hue",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hue.0.Wohnzimmer_Licht.hue",
+                "conversionFunction": "hue"
+              },
+              {
+                "name": "Saturation",
+                "enabled": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "enabled": true,
+        "name": "Heizung Bad",
+        "category": 9,
+        "manufacturer": "eQ-3",
+        "model": "HmIP-eTRV-2",
+        "serial": "000A1B2C3D4E5F",
+        "firmware": "",
+        "groupString": "Bad",
+        "availableState": "",
+        "services": [
+          {
+            "name": "Heizung Bad",
+            "type": "Thermostat",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "CurrentTemperature",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State.OnlyACK",
+                "inOutParameters": "hm-rpc.1.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "TargetTemperature",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.1.000A1B2C3D4E5F.1.SET_POINT_TEMPERATURE",
+                "conversionFunction": "passthrough",
+                "properties": {
+                  "minValue": 5,
+                  "maxValue": 30,
+                  "minStep": 0.5
+                }
+              },
+              {
+                "name": "CurrentHeatingCoolingState",
+                "enabled": true,
+                "inOutFunction": "const",
+                "inOutParameters": "1",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "TargetHeatingCoolingState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.1.000A1B2C3D4E5F.1.SET_POINT_MODE",
+                "conversionFunction": "HomematicControlModeToHomekitHeathingCoolingState"
+              },
+              {
+                "name": "TemperatureDisplayUnits",
+                "enabled": true,
+                "inOutFunction": "const",
+                "inOutParameters": "0",
+                "conversionFunction": "passthrough"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "enabled": true,
+        "name": "Rollladen Küche",
+        "category": 14,
+        "manufacturer": "eQ-3",
+        "model": "HM-LC-Bl1PBU-FM",
+        "serial": "LEQ0987654",
+        "firmware": "",
+        "groupString": "Küche",
+        "availableState": "",
+        "services": [
+          {
+            "name": "Rollladen Küche",
+            "type": "WindowCovering",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "CurrentPosition",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State.OnlyACK",
+                "inOutParameters": "hm-rpc.0.LEQ0987654.3.LEVEL",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "TargetPosition",
+                "enabled": true,
+                "inOutFunction": "ioBroker.homematic.WindowCovering.TargetPosition",
+                "inOutParameters": [
+                  "hm-rpc.0.LEQ0987654.3.LEVEL",
+                  "hm-rpc.0.LEQ0987654.3.WORKING"
+                ],
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "PositionState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.LEQ0987654.3.DIRECTION",
+                "conversionFunction": "HomematicDirectionToHomekitPositionState"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "enabled": true,
+        "name": "Flur Dimmer",
+        "category": 5,
+        "manufacturer": "eQ-3",
+        "model": "HM-LC-Dim1T-FM",
+        "serial": "NEQ1122334",
+        "firmware": "",
+        "groupString": "Flur",
+        "availableState": "",
+        "services": [
+          {
+            "name": "Flur Dimmer",
+            "type": "Lightbulb",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "On",
+                "enabled": true,
+                "inOutFunction": "ioBroker.homematic.Dimmer.On",
+                "inOutParameters": {
+                  "levelState": "hm-rpc.0.NEQ1122334.1.LEVEL",
+                  "restoreToPreviousLevel": true,
+                  "defaultSwitchOnLevel": 100
+                },
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "Brightness",
+                "enabled": true,
+                "inOutFunction": "ioBroker.homematic.Dimmer.Brightness",
+                "inOutParameters": {
+                  "levelState": "hm-rpc.0.NEQ1122334.1.LEVEL"
+                },
+                "conversionFunction": "passthrough"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "enabled": true,
+        "name": "Garagentor",
+        "category": 4,
+        "manufacturer": "Shelly",
+        "model": "Plus 1",
+        "serial": "",
+        "firmware": "",
+        "groupString": "Außen",
+        "availableState": "shelly.0.shellyplus1#a8032ab1c2d3#1.online",
+        "publishAsOwnDevice": true,
+        "username": "5e:22:91:c4:7a:10",
+        "pincode": "321-54-876",
+        "port": 0,
+        "interface": "",
+        "useLegacyAdvertiser": false,
+        "useCiaoAdvertiser": true,
+        "services": [
+          {
+            "name": "Garagentor",
+            "type": "GarageDoorOpener",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "CurrentDoorState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.MultiState",
+                "inOutParameters": [
+                  {
+                    "readState": "shelly.0.shellyplus1#a8032ab1c2d3#1.Input0.Status"
+                  }
+                ],
+                "conversionFunction": "map",
+                "conversionParameters": {
+                  "mappings": [
+                    {
+                      "left": true,
+                      "right": 0
+                    },
+                    {
+                      "left": false,
+                      "right": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "TargetDoorState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "0_userdata.0.garage.target",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "ObstructionDetected",
+                "enabled": true,
+                "inOutFunction": "const",
+                "inOutParameters": "false",
+                "conversionFunction": "passthrough"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

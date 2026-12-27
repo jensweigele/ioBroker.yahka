@@ -1,0 +1,13 @@
+{
+  "firstTimeInitialized": false,
+  "bridge": {
+    "devices": [],
+    "configType": "bridge",
+    "folderNamesInHomeKit": true,
+    "useLegacyAdvertiser": false,
+    "useCiaoAdvertiser": true,
+    "advertiser": "ciao"
+  },
+  "cameras": [],
+  "configVersion": 1
+}

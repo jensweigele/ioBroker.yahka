@@ -1,0 +1,150 @@
+{
+  "_source": "ioBroker.shelly src/lib/devices/gen2-helper.ts addCover(); Status values open/closed/opening/closing/stopped come from Shelly RPC, not declared as common.states",
+  "objects": {
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1",
+      "type": "device",
+      "common": {
+        "name": "Shelly Plus 2PM (cover profile)"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0",
+      "type": "channel",
+      "common": {
+        "name": "Cover0"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Position": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Position",
+      "type": "state",
+      "common": {
+        "name": "Position",
+        "role": "level.blind",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "def": 0
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Status": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Status",
+      "type": "state",
+      "common": {
+        "name": "Status",
+        "role": "state",
+        "type": "string",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Open": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Open",
+      "type": "state",
+      "common": {
+        "name": "Open",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Close": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Close",
+      "type": "state",
+      "common": {
+        "name": "Close",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Stop": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Stop",
+      "type": "state",
+      "common": {
+        "name": "Stop",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Duration": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Duration",
+      "type": "state",
+      "common": {
+        "name": "Duration",
+        "role": "level.timer",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "s"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Power": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Power",
+      "type": "state",
+      "common": {
+        "name": "Power",
+        "role": "value.power",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "W"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Energy": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Energy",
+      "type": "state",
+      "common": {
+        "name": "Energy",
+        "role": "value.energy.consumed",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "Wh"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.temperatureC": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.temperatureC",
+      "type": "state",
+      "common": {
+        "name": "temperatureC",
+        "role": "value.temperature",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "°C"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.online": {
+      "_id": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.online",
+      "type": "state",
+      "common": {
+        "name": "Online",
+        "role": "indicator.reachable",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  }
+}

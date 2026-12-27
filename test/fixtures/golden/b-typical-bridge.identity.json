@@ -1,0 +1,114 @@
+{
+  "published": [
+    {
+      "kind": "bridge",
+      "displayName": "Yahka-0",
+      "UUID": "5df4d862-7e9d-4a5f-8dff-4de7cd0a3787",
+      "category": 1,
+      "services": [
+        {
+          "UUID": "0000003E-0000-1000-8000-0026BB765291",
+          "subtype": null
+        }
+      ],
+      "publish": {
+        "username": "3c:a1:7e:52:0b:d4",
+        "port": 0,
+        "pincode": "123-45-678",
+        "category": 2,
+        "advertiser": "avahi",
+        "bind": "<undefined>"
+      },
+      "allowInsecureRequest": "<undefined>",
+      "bridgedAccessories": [
+        {
+          "displayName": "Wohnzimmer Licht",
+          "UUID": "496308b5-dbac-48bd-bfe1-9cfe2b923767",
+          "category": 1,
+          "services": [
+            {
+              "UUID": "0000003E-0000-1000-8000-0026BB765291",
+              "subtype": null
+            },
+            {
+              "UUID": "00000043-0000-1000-8000-0026BB765291",
+              "subtype": ""
+            }
+          ]
+        },
+        {
+          "displayName": "Heizung Bad",
+          "UUID": "d49eeda6-88b7-447b-b247-a344b4a47128",
+          "category": 1,
+          "services": [
+            {
+              "UUID": "0000003E-0000-1000-8000-0026BB765291",
+              "subtype": null
+            },
+            {
+              "UUID": "0000004A-0000-1000-8000-0026BB765291",
+              "subtype": ""
+            }
+          ]
+        },
+        {
+          "displayName": "Rollladen Küche",
+          "UUID": "f3f4dbca-1a9b-464d-bf46-30afde244ed9",
+          "category": 1,
+          "services": [
+            {
+              "UUID": "0000003E-0000-1000-8000-0026BB765291",
+              "subtype": null
+            },
+            {
+              "UUID": "0000008C-0000-1000-8000-0026BB765291",
+              "subtype": ""
+            }
+          ]
+        },
+        {
+          "displayName": "Flur Dimmer",
+          "UUID": "64ed3ace-b485-468c-92fc-014f8377b15b",
+          "category": 1,
+          "services": [
+            {
+              "UUID": "0000003E-0000-1000-8000-0026BB765291",
+              "subtype": null
+            },
+            {
+              "UUID": "00000043-0000-1000-8000-0026BB765291",
+              "subtype": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "accessory",
+      "displayName": "Garagentor",
+      "UUID": "eb975574-a3b2-4c0a-9953-c3aa23b9d845",
+      "category": 1,
+      "services": [
+        {
+          "UUID": "0000003E-0000-1000-8000-0026BB765291",
+          "subtype": null
+        },
+        {
+          "UUID": "00000041-0000-1000-8000-0026BB765291",
+          "subtype": ""
+        }
+      ],
+      "publish": {
+        "username": "5e:22:91:c4:7a:10",
+        "port": 0,
+        "pincode": "321-54-876",
+        "category": 4,
+        "advertiser": "ciao",
+        "bind": ""
+      },
+      "allowInsecureRequest": "<undefined>"
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

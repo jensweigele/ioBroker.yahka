@@ -1,0 +1,173 @@
+{
+  "_source": "ioBroker.shelly src/lib/devices/gen1/shellyswitch25.ts; id format illustrative (pattern <model>#<serial>#<n> from type-detector test/shelly-dimmer.json); Gen1 Position declares no min/max; Relay0 only exists in relay mode, listed for contrast; Sys.deviceMode tells the mode (value under `values`)",
+  "values": {
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Sys.deviceMode": "roller"
+  },
+  "objects": {
+    "shelly.0.shellyswitch25#98CDAC0D1234#1": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1",
+      "type": "device",
+      "common": {
+        "name": "Shelly 2.5 (roller mode)"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Sys": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Sys",
+      "type": "channel",
+      "common": {
+        "name": "Sys"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Sys.deviceMode": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Sys.deviceMode",
+      "type": "state",
+      "common": {
+        "name": "Mode",
+        "role": "state",
+        "type": "string",
+        "read": true,
+        "write": true,
+        "states": {
+          "relay": "relay",
+          "roller": "shutter"
+        }
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter",
+      "type": "channel",
+      "common": {
+        "name": "Shutter"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Position": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Position",
+      "type": "state",
+      "common": {
+        "name": "Position",
+        "role": "level.blind",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "%"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.state": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.state",
+      "type": "state",
+      "common": {
+        "name": "state",
+        "role": "state",
+        "type": "string",
+        "read": true,
+        "write": true,
+        "states": {
+          "close": "close",
+          "open": "open",
+          "stop": "stop"
+        }
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Open": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Open",
+      "type": "state",
+      "common": {
+        "name": "Open",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Close": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Close",
+      "type": "state",
+      "common": {
+        "name": "Close",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Pause": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Pause",
+      "type": "state",
+      "common": {
+        "name": "Pause",
+        "role": "button",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Duration": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Duration",
+      "type": "state",
+      "common": {
+        "name": "Duration",
+        "role": "level.timer",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "s"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Power": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Power",
+      "type": "state",
+      "common": {
+        "name": "Power",
+        "role": "value.power",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "W"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0",
+      "type": "channel",
+      "common": {
+        "name": "Relay0"
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0.Switch": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0.Switch",
+      "type": "state",
+      "common": {
+        "name": "Switch",
+        "role": "switch",
+        "type": "boolean",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "shelly.0.shellyswitch25#98CDAC0D1234#1.online": {
+      "_id": "shelly.0.shellyswitch25#98CDAC0D1234#1.online",
+      "type": "state",
+      "common": {
+        "name": "Online",
+        "role": "indicator.reachable",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  }
+}

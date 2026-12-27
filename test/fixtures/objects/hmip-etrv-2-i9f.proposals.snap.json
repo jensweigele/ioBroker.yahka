@@ -1,0 +1,184 @@
+[
+  {
+    "deviceId": "hm-rpc.0.000A1B2C3D4E5F",
+    "room": "",
+    "manufacturer": "eQ-3",
+    "model": "HomeMatic IP",
+    "serial": "000A1B2C3D4E5F",
+    "firmware": "",
+    "key": "hm-rpc.0.000A1B2C3D4E5F|main",
+    "name": "Thermostat Test",
+    "category": 9,
+    "status": "ok",
+    "notes": [
+      "lossy-mode"
+    ],
+    "missing": [],
+    "services": [
+      {
+        "name": "Thermostat Test",
+        "type": "Thermostat",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "CurrentTemperature",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "TargetTemperature",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.Defered",
+            "inOutParameters": "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_TEMPERATURE",
+            "conversionFunction": "passthrough",
+            "properties": {
+              "minValue": 4.5,
+              "maxValue": 30.5,
+              "minStep": 0.5
+            }
+          },
+          {
+            "name": "CurrentHeatingCoolingState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.OnlyACK",
+            "inOutParameters": "hm-rpc.0.000A1B2C3D4E5F.1.LEVEL",
+            "conversionFunction": "HomematicValveLevelToHomekitHeatingCoolingState"
+          },
+          {
+            "name": "TargetHeatingCoolingState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.MultiState",
+            "inOutParameters": [
+              {
+                "readState": "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_MODE",
+                "writeState": "hm-rpc.0.000A1B2C3D4E5F.1.CONTROL_MODE"
+              }
+            ],
+            "conversionFunction": "HomematicControlModeToHomekitHeatingCoolingState",
+            "properties": {
+              "validValues": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "name": "TemperatureDisplayUnits",
+            "enabled": true,
+            "inOutFunction": "const",
+            "inOutParameters": "0",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "thermostat"
+    ],
+    "stateIds": [
+      "hm-rpc.0.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE",
+      "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_TEMPERATURE",
+      "hm-rpc.0.000A1B2C3D4E5F.1.LEVEL",
+      "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_MODE",
+      "hm-rpc.0.000A1B2C3D4E5F.1.CONTROL_MODE"
+    ],
+    "defaultChecked": true
+  },
+  {
+    "deviceId": "hm-rpc.0.000A1B2C3D4E5F",
+    "room": "",
+    "manufacturer": "eQ-3",
+    "model": "HomeMatic IP",
+    "serial": "000A1B2C3D4E5F",
+    "firmware": "",
+    "key": "hm-rpc.0.000A1B2C3D4E5F.1|ContactSensor",
+    "name": "Thermostat Test HEATING_CLIMATECONTROL_TRANSCEIVER",
+    "category": 10,
+    "status": "ok",
+    "notes": [
+      "internal-sensor"
+    ],
+    "missing": [],
+    "services": [
+      {
+        "name": "Thermostat Test HEATING_CLIMATECONTROL_TRANSCEIVER",
+        "type": "ContactSensor",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "ContactSensorState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.OnlyACK",
+            "inOutParameters": "hm-rpc.0.000A1B2C3D4E5F.1.WINDOW_STATE",
+            "conversionFunction": "map",
+            "conversionParameters": {
+              "mappings": [
+                {
+                  "left": 0,
+                  "right": 0
+                },
+                {
+                  "left": 1,
+                  "right": 1
+                },
+                {
+                  "left": 2,
+                  "right": 1
+                }
+              ]
+            }
+          },
+          {
+            "name": "StatusLowBattery",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.000A1B2C3D4E5F.0.LOW_BAT",
+            "conversionFunction": "map",
+            "conversionParameters": {
+              "mappings": [
+                {
+                  "left": true,
+                  "right": 1
+                },
+                {
+                  "left": false,
+                  "right": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "StatusFault",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.000A1B2C3D4E5F.0.UNREACH",
+            "conversionFunction": "map",
+            "conversionParameters": {
+              "mappings": [
+                {
+                  "left": true,
+                  "right": 1
+                },
+                {
+                  "left": false,
+                  "right": 0
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "windowTilt"
+    ],
+    "stateIds": [
+      "hm-rpc.0.000A1B2C3D4E5F.1.WINDOW_STATE",
+      "hm-rpc.0.000A1B2C3D4E5F.0.LOW_BAT",
+      "hm-rpc.0.000A1B2C3D4E5F.0.UNREACH"
+    ],
+    "defaultChecked": false
+  }
+]
