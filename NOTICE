@@ -1,0 +1,20 @@
+ioBroker.yahka
+Copyright (c) 2016-2026 Jens Weigele and contributors. Licensed under the MIT License (see LICENSE).
+
+This product includes the HAP community service and characteristic definitions in src/homekit/community-types.ts.
+They originate from hap-nodejs-community-types by S'pht'Kr (https://github.com/SphtKr/hap-nodejs-community-types),
+via https://github.com/homespun/hap-nodejs-community-types and
+https://github.com/jensweigele/hap-nodejs-community-types.
+
+Copyright (c) the hap-nodejs-community-types contributors (S'pht'Kr and fork maintainers); no formal copyright notice was
+published upstream. The package.json of these repositories declares the ISC license; no license file is published.
+The ISC license text is:
+
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+    granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING
+    ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL,
+    DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+    WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE
+    USE OR PERFORMANCE OF THIS SOFTWARE.
