@@ -1,0 +1,167 @@
+{
+  "firstTimeInitialized": true,
+  "bridge": {
+    "ident": "Yahka-0",
+    "name": "Yahka-0",
+    "manufacturer": "",
+    "model": "",
+    "serial": "Yahka-0",
+    "firmware": "",
+    "username": "aa:bb:cc:dd:ee:01",
+    "pincode": "123-45-678",
+    "port": 51826,
+    "useLegacyAdvertiser": true,
+    "verboseLogging": true,
+    "devices": [
+      {
+        "name": "Lampe",
+        "enabled": true,
+        "category": 8,
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "availableState": "",
+        "services": [
+          {
+            "name": "Lampe",
+            "type": "Switch",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "On",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "0_userdata.0.lampe1",
+                "conversionFunction": "script",
+                "conversionParameters": {
+                  "toHomeKit": "return value === 'an';",
+                  "toIOBroker": "return value ? 'an' : 'aus';"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Lampe",
+        "enabled": true,
+        "category": 7,
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "availableState": "",
+        "groupString": null,
+        "services": [
+          {
+            "name": "Steckdose",
+            "type": "Outlet",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "On",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "sonoff.0.DVES_1A2B3C.POWER",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "OutletInUse",
+                "enabled": true,
+                "inOutFunction": "const",
+                "inOutParameters": "true",
+                "conversionFunction": "passthrough"
+              },
+              {
+                "name": "Community: Watts",
+                "enabled": true,
+                "customCharacteristic": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "sonoff.0.DVES_1A2B3C.ENERGY_Power",
+                "conversionFunction": "round"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Lampe",
+        "enabled": false,
+        "category": 5,
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "availableState": "",
+        "services": []
+      },
+      {
+        "configType": "customdevice",
+        "name": "Heizung Keller",
+        "enabled": true,
+        "category": 9,
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "availableState": "",
+        "publishAsOwnDevice": true,
+        "username": "aa:bb:cc:dd:ee:02",
+        "pincode": "234-56-789",
+        "port": 0,
+        "interface": "",
+        "useLegacyAdvertiser": true,
+        "useCiaoAdvertiser": true,
+        "services": [
+          {
+            "name": "Heizung Keller",
+            "type": "Thermostat",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "TargetHeatingCoolingState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.MEQ0000001.4.CONTROL_MODE",
+                "conversionFunction": "HomematicControlModeToHomekitHeathingCoolingState"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cameras": [
+    {
+      "configType": "ipcamera",
+      "enabled": false,
+      "ident": "",
+      "name": "Garten Kamera",
+      "manufacturer": "",
+      "model": "",
+      "serial": "",
+      "firmware": "",
+      "username": "aa:bb:cc:dd:ee:03",
+      "pincode": "123-45-678",
+      "port": 0,
+      "useLegacyAdvertiser": true,
+      "verboseLogging": false,
+      "source": "rtsp://192.168.1.60/stream1",
+      "codec": "libx264",
+      "maxWidth": 1920,
+      "maxHeight": 1080,
+      "maxFPS": 60,
+      "enableAudio": false,
+      "devices": [],
+      "services": [],
+      "ffmpegCommandLine": {
+        "stream": [],
+        "streamAudio": [],
+        "snapshot": []
+      }
+    }
+  ]
+}

@@ -2,19 +2,33 @@
     // See https://go.microsoft.com/fwlink/?LinkId=733558
     // for the documentation about the tasks.json format
     "version": "2.0.0",
-    "tasks": [{
-            "type": "grunt",
-            "task": "buildOnly",
-            "problemMatcher": [
-                "$tsc"
-            ]
+    "tasks": [
+        {
+            "type": "npm",
+            "script": "build",
+            "label": "npm: build",
+            "group": "build",
+            "problemMatcher": ["$tsc"]
         },
         {
-            "type": "grunt",
-            "task": "BuildAndDeployToTest",
-            "problemMatcher": [
-                "$tsc"
-            ]
+            "type": "npm",
+            "script": "build:react",
+            "label": "npm: build:react",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "type": "npm",
+            "script": "check",
+            "label": "npm: check",
+            "problemMatcher": ["$tsc"]
+        },
+        {
+            "type": "npm",
+            "script": "test",
+            "label": "npm: test",
+            "group": "test",
+            "problemMatcher": []
         }
     ]
 }

@@ -1,0 +1,84 @@
+[
+  {
+    "deviceId": "hm-rpc.0.NEQ0123456",
+    "room": "",
+    "manufacturer": "eQ-3",
+    "model": "HomeMatic",
+    "serial": "NEQ0123456",
+    "firmware": "",
+    "key": "hm-rpc.0.NEQ0123456|main",
+    "name": "HM-CC-RT-DN",
+    "category": 9,
+    "status": "partial",
+    "notes": [
+      "lossy-mode",
+      "mode-not-switchable"
+    ],
+    "missing": [],
+    "services": [
+      {
+        "name": "HM-CC-RT-DN",
+        "type": "Thermostat",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "CurrentTemperature",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "hm-rpc.0.NEQ0123456.4.ACTUAL_TEMPERATURE",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "TargetTemperature",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.Defered",
+            "inOutParameters": "hm-rpc.0.NEQ0123456.4.SET_TEMPERATURE",
+            "conversionFunction": "passthrough",
+            "properties": {
+              "minValue": 4.5,
+              "maxValue": 30.5,
+              "minStep": 0.5
+            }
+          },
+          {
+            "name": "CurrentHeatingCoolingState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.OnlyACK",
+            "inOutParameters": "hm-rpc.0.NEQ0123456.4.VALVE_STATE",
+            "conversionFunction": "HomematicValveLevelToHomekitHeatingCoolingState"
+          },
+          {
+            "name": "TargetHeatingCoolingState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.OnlyACK",
+            "inOutParameters": "hm-rpc.0.NEQ0123456.4.CONTROL_MODE",
+            "conversionFunction": "HomematicControlModeToHomekitHeatingCoolingState",
+            "properties": {
+              "validValues": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "name": "TemperatureDisplayUnits",
+            "enabled": true,
+            "inOutFunction": "const",
+            "inOutParameters": "0",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "thermostat"
+    ],
+    "stateIds": [
+      "hm-rpc.0.NEQ0123456.4.ACTUAL_TEMPERATURE",
+      "hm-rpc.0.NEQ0123456.4.SET_TEMPERATURE",
+      "hm-rpc.0.NEQ0123456.4.VALVE_STATE",
+      "hm-rpc.0.NEQ0123456.4.CONTROL_MODE"
+    ],
+    "defaultChecked": false
+  }
+]

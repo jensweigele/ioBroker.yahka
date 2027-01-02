@@ -1,0 +1,119 @@
+{
+  "firstTimeInitialized": true,
+  "bridge": {
+    "configType": "bridge",
+    "ident": "Yahka-0",
+    "name": "Yahka-0",
+    "serial": "Yahka-0",
+    "username": "3c:a1:7e:52:0b:d4",
+    "pincode": "123-45-678",
+    "port": 0,
+    "verboseLogging": false,
+    "devices": [],
+    "useLegacyAdvertiser": false,
+    "useCiaoAdvertiser": false,
+    "advertiser": "avahi"
+  },
+  "cameras": [
+    {
+      "configType": "ipcamera",
+      "enabled": true,
+      "name": "Haustür Kamera",
+      "groupString": "Außen",
+      "manufacturer": "Reolink",
+      "model": "RLC-510A",
+      "serial": "",
+      "firmware": "",
+      "username": "a2:4f:19:c7:3e:88",
+      "pincode": "123-45-678",
+      "port": 0,
+      "interface": "",
+      "useLegacyAdvertiser": false,
+      "useCiaoAdvertiser": false,
+      "verboseLogging": false,
+      "source": "rtsp://viewer:secret@192.168.1.50:554/h264Preview_01_sub",
+      "codec": "libx264",
+      "maxWidth": 1280,
+      "maxHeight": 720,
+      "maxFPS": 30,
+      "enableAudio": false,
+      "devices": [],
+      "ffmpegCommandLine": {
+        "stream": [
+          "-nostats",
+          "-nostdin",
+          "-y",
+          "-rtsp_transport",
+          "tcp",
+          "-re",
+          "-i",
+          "${source}",
+          "-an",
+          "-sn",
+          "-dn",
+          "-codec:v",
+          "${codec}",
+          "-pix_fmt",
+          "yuv420p",
+          "-r",
+          "${fps}",
+          "-f",
+          "rawvideo",
+          "-tune",
+          "zerolatency",
+          "-vf",
+          "scale=${width}:${height}",
+          "-b:v",
+          "${bitrate}k",
+          "-bufsize",
+          "${bitrate}k",
+          "-payload_type",
+          "${payloadtype}",
+          "-ssrc",
+          "${targetVideoSsrc}",
+          "-f",
+          "rtp",
+          "-srtp_out_suite",
+          "AES_CM_128_HMAC_SHA1_80",
+          "-srtp_out_params",
+          "${videokey}",
+          "srtp://${targetAddress}:${targetVideoPort}?rtcpport=${targetVideoPort}&localrtcpport=${targetVideoPort}&pkt_size=${mtu}"
+        ],
+        "streamAudio": [],
+        "snapshot": [
+          "-rtsp_transport",
+          "tcp",
+          "-re",
+          "-i",
+          "${source}",
+          "-t",
+          "1",
+          "-s",
+          "${width}x${height}",
+          "-f",
+          "image2",
+          "-"
+        ]
+      },
+      "services": [
+        {
+          "name": "Bewegung",
+          "type": "MotionSensor",
+          "subType": "motion",
+          "characteristics": [
+            {
+              "name": "MotionDetected",
+              "enabled": true,
+              "inOutFunction": "ioBroker.State",
+              "inOutParameters": "reolink.0.RLC510A.status.motion",
+              "conversionFunction": "passthrough"
+            }
+          ]
+        }
+      ],
+      "advertiser": "avahi",
+      "hapUuidSeed": ":Haustür Kamera"
+    }
+  ],
+  "configVersion": 1
+}

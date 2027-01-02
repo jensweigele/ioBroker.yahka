@@ -1,0 +1,131 @@
+[
+  {
+    "deviceId": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1",
+    "room": "",
+    "manufacturer": "Shelly",
+    "model": "shellyplus2pm",
+    "serial": "shellyplus2pm-C8F09E8A1B2C",
+    "firmware": "",
+    "key": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1|main",
+    "name": "Shelly Plus 2PM",
+    "category": 14,
+    "status": "ok",
+    "notes": [],
+    "missing": [],
+    "services": [
+      {
+        "name": "Shelly Plus 2PM",
+        "type": "WindowCovering",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "TargetPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.Defered",
+            "inOutParameters": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Position",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "CurrentPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.OnlyACK",
+            "inOutParameters": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Position",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "PositionState",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Status",
+            "conversionFunction": "map",
+            "conversionParameters": {
+              "mappings": [
+                {
+                  "left": "opening",
+                  "right": 1
+                },
+                {
+                  "left": "closing",
+                  "right": 0
+                },
+                {
+                  "left": "open",
+                  "right": 2
+                },
+                {
+                  "left": "closed",
+                  "right": 2
+                },
+                {
+                  "left": "stopped",
+                  "right": 2
+                }
+              ]
+            }
+          },
+          {
+            "name": "HoldPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Stop",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "blind"
+    ],
+    "stateIds": [
+      "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Position",
+      "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Status",
+      "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.Stop"
+    ],
+    "defaultChecked": true,
+    "availability": {
+      "state": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.online"
+    }
+  },
+  {
+    "deviceId": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1",
+    "room": "",
+    "manufacturer": "Shelly",
+    "model": "shellyplus2pm",
+    "serial": "shellyplus2pm-C8F09E8A1B2C",
+    "firmware": "",
+    "key": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0|TemperatureSensor",
+    "name": "Shelly Plus 2PM Cover0",
+    "category": 10,
+    "status": "ok",
+    "notes": [
+      "internal-sensor"
+    ],
+    "missing": [],
+    "services": [
+      {
+        "name": "Shelly Plus 2PM Cover0",
+        "type": "TemperatureSensor",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "CurrentTemperature",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.temperatureC",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "temperature"
+    ],
+    "stateIds": [
+      "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.Cover0.temperatureC"
+    ],
+    "defaultChecked": false,
+    "availability": {
+      "state": "shelly.0.shellyplus2pm#C8F09E8A1B2C#1.online"
+    }
+  }
+]

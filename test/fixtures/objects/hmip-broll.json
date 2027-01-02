@@ -1,0 +1,212 @@
+{
+  "_source": "layout, ACTIVITY_STATE/PROCESS/STOP: ioBroker.type-detector test/blinds.json (real dump, channels 3-5); LEVEL role level.blind / value.blind: hm-rpc src/lib/roles.ts + tools.ts readOnlyRole (the old dump shows plain 'level')",
+  "objects": {
+    "hm-rpc.0.00AAABBBA74CCC": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC",
+      "type": "device",
+      "common": {
+        "name": "HmIP-BROLL"
+      },
+      "native": {
+        "TYPE": "HmIP-BROLL"
+      }
+    },
+    "hm-rpc.0.00AAABBBA74CCC.0": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.0",
+      "type": "channel",
+      "common": {
+        "name": "MAINTENANCE"
+      },
+      "native": {
+        "TYPE": "MAINTENANCE"
+      }
+    },
+    "hm-rpc.0.00AAABBBA74CCC.0.UNREACH": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.0.UNREACH",
+      "type": "state",
+      "common": {
+        "name": "UNREACH",
+        "role": "indicator.unreach",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.3": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.3",
+      "type": "channel",
+      "common": {
+        "name": "SHUTTER_TRANSMITTER"
+      },
+      "native": {
+        "TYPE": "SHUTTER_TRANSMITTER"
+      }
+    },
+    "hm-rpc.0.00AAABBBA74CCC.3.LEVEL": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.3.LEVEL",
+      "type": "state",
+      "common": {
+        "name": "LEVEL",
+        "role": "value.blind",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.3.ACTIVITY_STATE": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.3.ACTIVITY_STATE",
+      "type": "state",
+      "common": {
+        "name": "ACTIVITY_STATE",
+        "role": "value",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 3,
+        "states": {
+          "0": "UNKNOWN",
+          "1": "UP",
+          "2": "DOWN",
+          "3": "STABLE"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.3.PROCESS": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.3.PROCESS",
+      "type": "state",
+      "common": {
+        "name": "PROCESS",
+        "role": "value",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 1,
+        "states": {
+          "0": "STABLE",
+          "1": "NOT_STABLE"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.4": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.4",
+      "type": "channel",
+      "common": {
+        "name": "SHUTTER_VIRTUAL_RECEIVER"
+      },
+      "native": {
+        "TYPE": "SHUTTER_VIRTUAL_RECEIVER"
+      }
+    },
+    "hm-rpc.0.00AAABBBA74CCC.4.LEVEL": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.4.LEVEL",
+      "type": "state",
+      "common": {
+        "name": "LEVEL",
+        "role": "level.blind",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.4.STOP": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.4.STOP",
+      "type": "state",
+      "common": {
+        "name": "STOP",
+        "role": "button.stop",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.4.ACTIVITY_STATE": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.4.ACTIVITY_STATE",
+      "type": "state",
+      "common": {
+        "name": "ACTIVITY_STATE",
+        "role": "value",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 3,
+        "states": {
+          "0": "UNKNOWN",
+          "1": "UP",
+          "2": "DOWN",
+          "3": "STABLE"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.4.PROCESS": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.4.PROCESS",
+      "type": "state",
+      "common": {
+        "name": "PROCESS",
+        "role": "value",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 1,
+        "states": {
+          "0": "STABLE",
+          "1": "NOT_STABLE"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.00AAABBBA74CCC.4.LEVEL_STATUS": {
+      "_id": "hm-rpc.0.00AAABBBA74CCC.4.LEVEL_STATUS",
+      "type": "state",
+      "common": {
+        "name": "LEVEL_STATUS",
+        "role": "value",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 4
+      },
+      "native": {}
+    },
+    "enum.rooms.Schlafzimmer": {
+      "_id": "enum.rooms.Schlafzimmer",
+      "type": "enum",
+      "common": {
+        "name": "Schlafzimmer",
+        "members": [
+          "hm-rpc.0.00AAABBBA74CCC.3",
+          "hm-rpc.0.00AAABBBA74CCC.4"
+        ]
+      },
+      "native": {}
+    },
+    "enum.functions.shutters": {
+      "_id": "enum.functions.shutters",
+      "type": "enum",
+      "common": {
+        "name": "shutters",
+        "members": [
+          "hm-rpc.0.00AAABBBA74CCC.4"
+        ]
+      },
+      "native": {}
+    }
+  }
+}

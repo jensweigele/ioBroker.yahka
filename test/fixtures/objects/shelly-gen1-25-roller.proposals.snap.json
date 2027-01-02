@@ -1,0 +1,107 @@
+[
+  {
+    "deviceId": "shelly.0.shellyswitch25#98CDAC0D1234#1",
+    "room": "",
+    "manufacturer": "Shelly",
+    "model": "shellyswitch25",
+    "serial": "shellyswitch25-98CDAC0D1234",
+    "firmware": "",
+    "key": "shelly.0.shellyswitch25#98CDAC0D1234#1|main",
+    "name": "Shelly 2.5",
+    "category": 14,
+    "status": "ok",
+    "notes": [],
+    "missing": [],
+    "services": [
+      {
+        "name": "Shelly 2.5",
+        "type": "WindowCovering",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "TargetPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.Defered",
+            "inOutParameters": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Position",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "CurrentPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State.OnlyACK",
+            "inOutParameters": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Position",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "PositionState",
+            "enabled": true,
+            "inOutFunction": "const",
+            "inOutParameters": "2",
+            "conversionFunction": "passthrough"
+          },
+          {
+            "name": "HoldPosition",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Pause",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "blind"
+    ],
+    "stateIds": [
+      "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Position",
+      "shelly.0.shellyswitch25#98CDAC0D1234#1.Shutter.Pause"
+    ],
+    "defaultChecked": true,
+    "availability": {
+      "state": "shelly.0.shellyswitch25#98CDAC0D1234#1.online"
+    }
+  },
+  {
+    "deviceId": "shelly.0.shellyswitch25#98CDAC0D1234#1",
+    "room": "",
+    "manufacturer": "Shelly",
+    "model": "shellyswitch25",
+    "serial": "shellyswitch25-98CDAC0D1234",
+    "firmware": "",
+    "key": "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0|Switch",
+    "name": "Shelly 2.5 1",
+    "category": 8,
+    "status": "ok",
+    "notes": [
+      "relay-in-cover-device"
+    ],
+    "missing": [],
+    "services": [
+      {
+        "name": "Shelly 2.5 1",
+        "type": "Switch",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "On",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0.Switch",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "socket"
+    ],
+    "stateIds": [
+      "shelly.0.shellyswitch25#98CDAC0D1234#1.Relay0.Switch"
+    ],
+    "defaultChecked": false,
+    "availability": {
+      "state": "shelly.0.shellyswitch25#98CDAC0D1234#1.online"
+    },
+    "socketKind": "Switch"
+  }
+]

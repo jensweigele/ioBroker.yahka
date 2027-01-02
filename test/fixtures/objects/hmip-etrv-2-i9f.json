@@ -1,0 +1,628 @@
+{
+  "_source": "Anonymised structure of a real hm-rpc HmIP-eTRV-2 export (variant suffix \" I9F\" in native.TYPE): fake serial and names; channels 0 and 1 only; role/type/read/write/min/max/unit/states as exported.",
+  "objects": {
+    "hm-rpc.0.000A1B2C3D4E5F": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F",
+      "type": "device",
+      "common": {
+        "name": "Thermostat Test"
+      },
+      "native": {
+        "TYPE": "HmIP-eTRV-2 I9F"
+      }
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0",
+      "type": "channel",
+      "common": {
+        "name": "MAINTENANCE"
+      },
+      "native": {
+        "TYPE": "MAINTENANCE"
+      }
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.BOOTED": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.BOOTED",
+      "type": "state",
+      "common": {
+        "name": "BOOTED",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.CONFIG_PENDING": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.CONFIG_PENDING",
+      "type": "state",
+      "common": {
+        "name": "CONFIG_PENDING",
+        "role": "indicator",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.CONFIG_PENDING_ALARM": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.CONFIG_PENDING_ALARM",
+      "type": "state",
+      "common": {
+        "name": "CONFIG_PENDING_ALARM",
+        "role": "indicator.alarm",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "states": {
+          "0": "NO ALARM",
+          "1": "ALARM",
+          "2": "ACKNOWLEDGED"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.DUTY_CYCLE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.DUTY_CYCLE",
+      "type": "state",
+      "common": {
+        "name": "DUTY_CYCLE",
+        "role": "value.dutycycle",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.INSTALL_TEST": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.INSTALL_TEST",
+      "type": "state",
+      "common": {
+        "name": "INSTALL_TEST",
+        "role": "indicator",
+        "type": "boolean",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.LOW_BAT": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.LOW_BAT",
+      "type": "state",
+      "common": {
+        "name": "LOW_BAT",
+        "role": "indicator.lowbat",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.LOW_BAT_ALARM": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.LOW_BAT_ALARM",
+      "type": "state",
+      "common": {
+        "name": "LOW_BAT_ALARM",
+        "role": "indicator.alarm",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "states": {
+          "0": "NO ALARM",
+          "1": "ALARM",
+          "2": "ACKNOWLEDGED"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.OPERATING_VOLTAGE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.OPERATING_VOLTAGE",
+      "type": "state",
+      "common": {
+        "name": "OPERATING_VOLTAGE",
+        "role": "value.voltage",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 25.2,
+        "unit": "V"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.OPERATING_VOLTAGE_STATUS": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.OPERATING_VOLTAGE_STATUS",
+      "type": "state",
+      "common": {
+        "name": "OPERATING_VOLTAGE_STATUS",
+        "role": "value.voltage.status",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 3,
+        "states": {
+          "0": "NORMAL",
+          "1": "UNKNOWN",
+          "2": "OVERFLOW",
+          "3": "EXTERNAL"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.RSSI_DEVICE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.RSSI_DEVICE",
+      "type": "state",
+      "common": {
+        "name": "RSSI_DEVICE",
+        "role": "value.rssi",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": -128,
+        "max": 128,
+        "unit": "dBm"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.RSSI_PEER": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.RSSI_PEER",
+      "type": "state",
+      "common": {
+        "name": "RSSI_PEER",
+        "role": "value.rssi",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": -128,
+        "max": 127,
+        "unit": "dBm"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.UNREACH": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.UNREACH",
+      "type": "state",
+      "common": {
+        "name": "UNREACH",
+        "role": "indicator.unreach",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.UNREACH_ALARM": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.UNREACH_ALARM",
+      "type": "state",
+      "common": {
+        "name": "UNREACH_ALARM",
+        "role": "indicator.alarm",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "states": {
+          "0": "NO ALARM",
+          "1": "ALARM",
+          "2": "ACKNOWLEDGED"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.UPDATE_PENDING": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.UPDATE_PENDING",
+      "type": "state",
+      "common": {
+        "name": "UPDATE_PENDING",
+        "role": "indicator",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.0.UPDATE_PENDING_ALARM": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.0.UPDATE_PENDING_ALARM",
+      "type": "state",
+      "common": {
+        "name": "UPDATE_PENDING_ALARM",
+        "role": "indicator.alarm",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "states": {
+          "0": "NO ALARM",
+          "1": "ALARM",
+          "2": "ACKNOWLEDGED"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1",
+      "type": "channel",
+      "common": {
+        "name": "HEATING_CLIMATECONTROL_TRANSCEIVER"
+      },
+      "native": {
+        "TYPE": "HEATING_CLIMATECONTROL_TRANSCEIVER"
+      }
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.ACTIVE_PROFILE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.ACTIVE_PROFILE",
+      "type": "state",
+      "common": {
+        "name": "ACTIVE_PROFILE",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 1,
+        "max": 3
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "ACTUAL_TEMPERATURE",
+        "role": "value.temperature",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": -3276.8,
+        "max": 3276.7,
+        "unit": "\u00b0C"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE_STATUS": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.ACTUAL_TEMPERATURE_STATUS",
+      "type": "state",
+      "common": {
+        "name": "ACTUAL_TEMPERATURE_STATUS",
+        "role": "value.status",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 3,
+        "states": {
+          "0": "NORMAL",
+          "1": "UNKNOWN",
+          "2": "OVERFLOW",
+          "3": "UNDERFLOW"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.BOOST_MODE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.BOOST_MODE",
+      "type": "state",
+      "common": {
+        "name": "BOOST_MODE",
+        "role": "switch.mode.boost",
+        "type": "boolean",
+        "read": false,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.BOOST_TIME": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.BOOST_TIME",
+      "type": "state",
+      "common": {
+        "name": "BOOST_TIME",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 2048
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.CONTROL_DIFFERENTIAL_TEMPERATURE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.CONTROL_DIFFERENTIAL_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "CONTROL_DIFFERENTIAL_TEMPERATURE",
+        "type": "number",
+        "read": false,
+        "write": true,
+        "min": -10,
+        "max": 10,
+        "unit": "\u00b0C"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.CONTROL_MODE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.CONTROL_MODE",
+      "type": "state",
+      "common": {
+        "name": "CONTROL_MODE",
+        "role": "indicator",
+        "type": "number",
+        "read": false,
+        "write": true,
+        "min": 0,
+        "max": 3
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.DURATION_UNIT": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.DURATION_UNIT",
+      "type": "state",
+      "common": {
+        "name": "DURATION_UNIT",
+        "type": "number",
+        "read": false,
+        "write": true,
+        "min": 0,
+        "max": 2,
+        "states": {
+          "0": "S",
+          "1": "M",
+          "2": "H"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.DURATION_VALUE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.DURATION_VALUE",
+      "type": "state",
+      "common": {
+        "name": "DURATION_VALUE",
+        "type": "number",
+        "read": false,
+        "write": true,
+        "min": 0,
+        "max": 16343
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.FROST_PROTECTION": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.FROST_PROTECTION",
+      "type": "state",
+      "common": {
+        "name": "FROST_PROTECTION",
+        "role": "indicator",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.LEVEL": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.LEVEL",
+      "type": "state",
+      "common": {
+        "name": "LEVEL",
+        "role": "level",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 0,
+        "max": 100,
+        "unit": "%"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.LEVEL_STATUS": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.LEVEL_STATUS",
+      "type": "state",
+      "common": {
+        "name": "LEVEL_STATUS",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 4,
+        "states": {
+          "0": "NORMAL",
+          "1": "UNKNOWN",
+          "2": "OVERFLOW",
+          "3": "UNDERFLOW",
+          "4": "ERROR"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_MODE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_MODE",
+      "type": "state",
+      "common": {
+        "name": "PARTY_MODE",
+        "role": "switch.mode.party",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_SET_POINT_TEMPERATURE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_SET_POINT_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "PARTY_SET_POINT_TEMPERATURE",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 4.5,
+        "max": 30.5
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_TIME_END": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_TIME_END",
+      "type": "state",
+      "common": {
+        "name": "PARTY_TIME_END",
+        "type": "string",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_TIME_START": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.PARTY_TIME_START",
+      "type": "state",
+      "common": {
+        "name": "PARTY_TIME_START",
+        "type": "string",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.QUICK_VETO_TIME": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.QUICK_VETO_TIME",
+      "type": "state",
+      "common": {
+        "name": "QUICK_VETO_TIME",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 2048
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_MODE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_MODE",
+      "type": "state",
+      "common": {
+        "name": "SET_POINT_MODE",
+        "role": "level.mode.thermostat",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 0,
+        "max": 3
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_TEMPERATURE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.SET_POINT_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "SET_POINT_TEMPERATURE",
+        "role": "level.temperature",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 4.5,
+        "max": 30.5,
+        "unit": "\u00b0C"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.SWITCH_POINT_OCCURED": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.SWITCH_POINT_OCCURED",
+      "type": "state",
+      "common": {
+        "name": "SWITCH_POINT_OCCURED",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_ADAPTION": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_ADAPTION",
+      "type": "state",
+      "common": {
+        "name": "VALVE_ADAPTION",
+        "type": "boolean",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE",
+      "type": "state",
+      "common": {
+        "name": "VALVE_STATE",
+        "role": "value.valve",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "min": 0,
+        "max": 8,
+        "states": {
+          "0": "STATE_NOT_AVAILABLE",
+          "1": "RUN_TO_START",
+          "2": "WAIT_FOR_ADAPTION",
+          "3": "ADAPTION_IN_PROGRESS",
+          "4": "ADAPTION_DONE",
+          "5": "TOO_TIGHT",
+          "6": "ADJUSTMENT_TOO_BIG",
+          "7": "ADJUSTMENT_TOO_SMALL",
+          "8": "ERROR_POSITION"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_ADJUSTMENT_TOO_BIG": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_ADJUSTMENT_TOO_BIG",
+      "type": "state",
+      "common": {
+        "name": "VALVE_STATE_ADJUSTMENT_TOO_BIG",
+        "type": "boolean",
+        "read": false,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_ADJUSTMENT_TOO_SMALL": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_ADJUSTMENT_TOO_SMALL",
+      "type": "state",
+      "common": {
+        "name": "VALVE_STATE_ADJUSTMENT_TOO_SMALL",
+        "type": "boolean",
+        "read": false,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_ERROR_POSITION": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_ERROR_POSITION",
+      "type": "state",
+      "common": {
+        "name": "VALVE_STATE_ERROR_POSITION",
+        "type": "boolean",
+        "read": false,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_TOO_TIGHT": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.VALVE_STATE_TOO_TIGHT",
+      "type": "state",
+      "common": {
+        "name": "VALVE_STATE_TOO_TIGHT",
+        "type": "boolean",
+        "read": false,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A1B2C3D4E5F.1.WINDOW_STATE": {
+      "_id": "hm-rpc.0.000A1B2C3D4E5F.1.WINDOW_STATE",
+      "type": "state",
+      "common": {
+        "name": "WINDOW_STATE",
+        "role": "value.window",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 0,
+        "max": 1,
+        "states": {
+          "0": "CLOSED",
+          "1": "OPEN"
+        }
+      },
+      "native": {}
+    }
+  }
+}

@@ -1,18 +1,39 @@
-# Dependabot will run on day 24 of each month at 01:39 (Europe/Berlin timezone)
+# Dependabot configuration
+# Reference: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
+  - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: "cron"
+      cronjob: "0 0 17 * *"
       timezone: "Europe/Berlin"
-      cronjob: "39 1 24 * *"
     open-pull-requests-limit: 15
-  - package-ecosystem: "npm"
+    versioning-strategy: increase
+    # Wait a week before updating to new versions, security updates are not delayed
+    cooldown:
+      default-days: 7
+    ignore:
+      # @types/node must match the minimum supported Node.js version
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: "/src-admin"
+    schedule:
+      interval: "cron"
+      cronjob: "0 0 17 * *"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 15
+    versioning-strategy: increase
+    # Wait a week before updating to new versions, security updates are not delayed
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: "cron"
+      cronjob: "0 0 17 * *"
       timezone: "Europe/Berlin"
-      cronjob: "39 1 24 * *"
     open-pull-requests-limit: 15
-    versioning-strategy: "increase"

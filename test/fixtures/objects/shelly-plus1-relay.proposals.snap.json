@@ -1,0 +1,85 @@
+[
+  {
+    "deviceId": "shelly.0.shellyplus1#441793A1B2C3#1",
+    "room": "",
+    "manufacturer": "Shelly",
+    "model": "shellyplus1",
+    "serial": "shellyplus1-441793A1B2C3",
+    "firmware": "",
+    "key": "shelly.0.shellyplus1#441793A1B2C3#1|main",
+    "name": "Shelly Plus 1",
+    "category": 8,
+    "status": "ok",
+    "notes": [],
+    "missing": [],
+    "services": [
+      {
+        "name": "Shelly Plus 1",
+        "type": "Switch",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "On",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.Switch",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "socket"
+    ],
+    "stateIds": [
+      "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.Switch"
+    ],
+    "defaultChecked": true,
+    "availability": {
+      "state": "shelly.0.shellyplus1#441793A1B2C3#1.online"
+    },
+    "socketKind": "Switch"
+  },
+  {
+    "deviceId": "shelly.0.shellyplus1#441793A1B2C3#1",
+    "room": "",
+    "manufacturer": "Shelly",
+    "model": "shellyplus1",
+    "serial": "shellyplus1-441793A1B2C3",
+    "firmware": "",
+    "key": "shelly.0.shellyplus1#441793A1B2C3#1.Relay0|TemperatureSensor",
+    "name": "Shelly Plus 1 Relay0",
+    "category": 10,
+    "status": "ok",
+    "notes": [
+      "internal-sensor"
+    ],
+    "missing": [],
+    "services": [
+      {
+        "name": "Shelly Plus 1 Relay0",
+        "type": "TemperatureSensor",
+        "subType": "",
+        "characteristics": [
+          {
+            "name": "CurrentTemperature",
+            "enabled": true,
+            "inOutFunction": "ioBroker.State",
+            "inOutParameters": "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.temperatureC",
+            "conversionFunction": "passthrough"
+          }
+        ]
+      }
+    ],
+    "detectedTypes": [
+      "temperature"
+    ],
+    "stateIds": [
+      "shelly.0.shellyplus1#441793A1B2C3#1.Relay0.temperatureC"
+    ],
+    "defaultChecked": false,
+    "availability": {
+      "state": "shelly.0.shellyplus1#441793A1B2C3#1.online"
+    }
+  }
+]

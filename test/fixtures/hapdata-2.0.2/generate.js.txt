@@ -1,0 +1,21 @@
+const path=require('path');
+// Needs @homebridge/hap-nodejs@2.0.2 installed (run from a project directory that has it in node_modules).
+// Usage: node generate.js <output-dir>
+const root=process.cwd();
+const hap=require(root+'/node_modules/@homebridge/hap-nodejs');
+const {AccessoryInfo}=require(root+'/node_modules/@homebridge/hap-nodejs/dist/lib/model/AccessoryInfo');
+const out=process.argv[2];
+hap.HAPStorage.setCustomStoragePath(out);
+const b=new hap.Bridge('Fixture Bridge',hap.uuid.generate('fixture'));
+const a=new hap.Accessory('Lamp',hap.uuid.generate('fixture:Lamp'));
+a.addService(hap.Service.Lightbulb,'Lamp');
+b.addBridgedAccessory(a);
+(async()=>{
+ await b.publish({username:'AA:BB:CC:DD:EE:01',port:0,pincode:'031-45-154',category:2,bind:'127.0.0.1',advertiser:hap.MDNSAdvertiser.CIAO});
+ const info=b._accessoryInfo;
+ info.addPairedClient('11111111-2222-3333-4444-555555555555',Buffer.from('aa'.repeat(32),'hex'),1);
+ info.save();
+ await b.unpublish();
+ console.log(require('fs').readdirSync(out));
+ process.exit(0);
+})();

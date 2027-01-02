@@ -1,0 +1,13 @@
+package.json
+package-lock.json
+build/
+admin/index_m.html
+admin/assets/
+src-admin/build/
+.claude/
+notes/
+
+# fixtures captured from HAP or written by the tests themselves
+test/fixtures/golden/
+test/fixtures/objects/*.snap.json
+test/fixtures/hapdata-2.0.2/

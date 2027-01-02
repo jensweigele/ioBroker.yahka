@@ -1,25 +1,29 @@
+// Root tsconfig to set the settings and power editor support for all TS files
 {
+    "extends": "@tsconfig/node24/tsconfig.json",
     "compilerOptions": {
-        "target": "es6",
-        "downlevelIteration": true,
-        "module": "commonjs",
+        // do not compile anything, this file is just to configure type checking
+        // the compilation is configured in tsconfig.build.json
+        "noEmit": true,
+
+        // check JS files, but do not compile them => tsconfig.build.json
+        "allowJs": true,
+        "checkJs": true,
+
+        "noEmitOnError": true,
+        "outDir": "./build/",
+        "removeComments": false,
+
+        // This is necessary for the automatic typing of the adapter config
+        "resolveJsonModule": true,
+
+        // @tsconfig/node24 only includes the Node.js typings, so the typings
+        // of the test runner (mocha) must be listed here
+        "types": ["node", "mocha"],
+
         "sourceMap": true,
-        "allowJs": false,
-        "outDir": "./",
-        "rootDir": "src",
-        "baseUrl": "src",
-        "paths": {
-            "*": [
-                "../node_modules/*"
-            ]
-        }
+        "inlineSourceMap": false
     },
-    "compileOnSave": true,
-    "include": [
-        "**/*.ts"
-    ],
-    "exclude": [
-        "node_modules",
-        "**/*.spec.ts"
-    ]
+    "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "tasks.ts"],
+    "exclude": ["node_modules", "build"]
 }
